@@ -1,0 +1,13 @@
+Create a notebook named TOPPER - Team Walkthrough.
+
+Upload SOURCE_01_TOPPER_TEAM_GUIDE.md, SOURCE_02_CURRENT_STATUS.md and the three PNG screenshots in this folder. These five files are the recommended source set. Do not upload this instruction file or treat MASTER_VIDEO_PROMPT.txt as factual project evidence.
+
+In Studio, customize Video Overview. Choose Explainer and English. Paste MASTER_VIDEO_PROMPT.txt into the steering/custom instruction field. If a separate custom visual-style field is available, use the visual direction paragraph there. Ask for roughly 6-8 minutes; exact duration and use of every image are not guaranteed. Generate and review names, metric explanations and the final status before sharing.
+
+The ZIP is a convenience package: extract it first and upload the individual sources. Markdown and PNG are supported source formats in Google's help documentation. The local localhost app address and Windows file paths cannot serve as publicly accessible website sources.
+
+The silent landing-background MP4 clips are decorative media, not explanatory sources. They contain no spoken project explanation. Use the screenshots and guide for this video. If you later need an exact live UI demonstration, record the application with narration separately.
+
+Google help checked 13 October 2026:
+https://support.google.com/notebooklm/answer/16454555?hl=en
+https://support.google.com/gemininotebook/answer/16215270?hl=en

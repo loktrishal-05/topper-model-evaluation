@@ -1,0 +1,23 @@
+Create an approximately 6-8 minute explanation of TOPPER for my teammates, using only the selected sources. Prioritize clarity and product understanding. Use English, a calm conversational narrator, and explain every technical term the first time it appears. The target length is a preference, not a reason to invent content.
+
+Title: TOPPER: From Model Outputs to Defensible Decisions.
+
+Audience: teammates who understand basic software but may be unfamiliar with model evaluation. After watching, they should understand the problem, the end-to-end workflow, the main screens, the architecture and what is complete versus still pending.
+
+Tell this story in order:
+1. Start with a practical question: If we replace our current AI model, how do we know the new one is better for our task? Explain why one average score cannot establish quality or safety.
+2. Introduce TOPPER as an evidence-based model-evaluation workbench. Define baseline, candidate, benchmark, case and slice in plain language.
+3. Use a document-summarization example throughout. Label it illustrative; invent no scores, findings, clients or release approvals.
+4. Walk through dataset import/versioning, model registration, experiment configuration, frozen policy, imported or generated outputs, evaluation, case/slice inspection, blinded human review, release gates and immutable report publication. Show these as a connected flow diagram.
+5. Explain the dashboard using the supplied screenshots: actual stored KPIs, execution and release charts, linked filters, metric/slice comparison, chart table, board, creation timeline and evidence drawer. Highlight that execution COMPLETE does not mean release PASS. Label visible demo results SYNTHETIC DEMO.
+6. Explain owner and reviewer responsibilities, blinded A/B judgments, corrections and independent adjudication. Explain why missing required evidence or critical safety failures cannot silently become PASS.
+7. Briefly explain BLEU/ROUGE, BERTScore, uncertainty and image metrics. State that FID is lower-is-better and collection-level, and that metrics have different scales. Keep formulas and implementation minutiae out of the narration.
+8. Show a simple architecture: Next.js/React frontend -> FastAPI backend -> persistence, workers, model adapters and private artifact storage. Distinguish local SQLite from the documented PostgreSQL deployment path. Do not imply CUDA or live S3 acceptance has been completed.
+9. Describe the light cinematic frontend and accessibility: scroll-linked video chapters, calm auth backgrounds, shared dashboard palette, keyboard interaction, static reduced-motion mode and poster fallback. Use the actual UI screenshots as reference; do not invent screens or controls.
+10. End with a clear status board: implemented local product/frontend; checks actually passed; production and scientific acceptance still pending. Report 45 browser assertions and four targeted backend regression tests as separate counts. Earlier Windows-blocked frontend notes are superseded by SOURCE_02_CURRENT_STATUS. Existing CPU/service evidence is historical, not new certification. Finish with suggested team review tasks: deployment/hardware, physical-device/accessibility QA, and real benchmarks/independent reviewers. These are proposed responsibilities, not assigned owners.
+
+Visual direction: premium light editorial presentation. Ground #F3F6F4, tinted surface #E5EFEC, ink #183337, accent #126B62, success #236B45, warning #815417. Use large readable labels, restrained diagrams, subtle transitions and generous space. Avoid dark neon styling and decorative dashboard numbers. Prefer supplied screenshots, workflow arrows and small labeled comparisons. Do not pretend animated illustrations are an actual screen recording.
+
+Accuracy: ground factual claims in the uploaded sources. SOURCE_02_CURRENT_STATUS governs delivery status, SOURCE_01_TOPPER_TEAM_GUIDE explains the product, and screenshot files show real UI appearance. Never invent performance guarantees, benchmark scores, integrations, customers or completed production acceptance. Clearly separate implementation, verified checks, illustrative examples and remaining acceptance. Do not display credentials, private paths or secrets. Where an exact fact is unsupported, omit it or say the source does not establish it.
+
+Closing message: TOPPER preserves the evidence behind a model decision; finishing an evaluation is different from proving readiness to release.

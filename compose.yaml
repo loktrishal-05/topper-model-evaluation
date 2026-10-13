@@ -1,0 +1,126 @@
+x-backend: &backend
+  image: topper-backend:${TOPPER_IMAGE_TAG:-pilot}
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+    args:
+      INSTALL_ML: ${INSTALL_ML:-false}
+      TORCH_INDEX: ${TORCH_INDEX:-https://download.pytorch.org/whl/cpu}
+  environment: &environment
+    DATABASE_URL: postgresql+psycopg://topper:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres/topper
+    DEMO_MODE: "false"
+    BOOTSTRAP_EMAIL: ${BOOTSTRAP_EMAIL:?Set BOOTSTRAP_EMAIL}
+    BOOTSTRAP_PASSWORD: ${BOOTSTRAP_PASSWORD:?Set BOOTSTRAP_PASSWORD}
+    FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
+    COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ARTIFACT_SIGNING_KEY: ${ARTIFACT_SIGNING_KEY:?Set a unique 32+ byte ARTIFACT_SIGNING_KEY}
+    ARTIFACT_BACKEND: ${ARTIFACT_BACKEND:-local}
+    ARTIFACT_ROOT: /app/data/artifacts
+    FEATURE_CACHE_ROOT: /app/data/features
+    HF_HOME: /app/data/models/huggingface
+    ENABLE_ML_METRICS: ${ENABLE_ML_METRICS:-false}
+    ML_DEVICE: ${ML_DEVICE:-cpu}
+    INCEPTION_WEIGHTS_PATH: /app/data/models/weights-inception-2015-12-05-6726825d.pth
+    INCEPTION_WEIGHTS_SHA256: 6726825d0af5f729cebd5821db510b11b1cfad8faad88a03f1befd49fb9129b2
+    TORCH_FORCE_WEIGHTS_ONLY_LOAD: "1"
+    OMP_NUM_THREADS: "2"
+    MKL_NUM_THREADS: "2"
+    WORKER_BACKEND: celery
+    REDIS_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/0
+    ENABLE_DISPATCHER: "true"
+    JOB_LEASE_SECONDS: "180"
+    GPU_RESOURCE_ID: pilot-heavy-worker
+    S3_BUCKET: ${S3_BUCKET:-}
+    S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
+    AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+    AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+    AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+  volumes:
+    - artifact-data:/app/data
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    redis:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: topper
+      POSTGRES_USER: topper
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U topper"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    command: ["sh", "-c", 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"']
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    <<: *backend
+    restart: "no"
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  api:
+    <<: *backend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ready', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 30s
+  worker-cpu:
+    <<: *backend
+    command: ["celery", "-A", "backend.celery_app:celery", "worker", "--loglevel=INFO", "--concurrency=2", "-Q", "topper.cpu", "--hostname=cpu@%h"]
+    healthcheck:
+      test: ["CMD-SHELL", 'celery -A backend.celery_app:celery inspect ping -d "cpu@$$HOSTNAME" --timeout=5 | grep pong']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  worker-heavy:
+    <<: *backend
+    # One heavy task per host; this queue also supports CPU inference.
+    command: ["celery", "-A", "backend.celery_app:celery", "worker", "--loglevel=INFO", "--pool=solo", "--concurrency=1", "-Q", "topper.gpu", "--hostname=heavy@%h"]
+  dispatcher:
+    <<: *backend
+    command: ["celery", "-A", "backend.celery_app:celery", "beat", "--loglevel=INFO", "--schedule=/app/data/celerybeat-schedule"]
+  web:
+    build:
+      context: .
+      args:
+        API_URL: http://api:8000
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/ready').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 8s
+      retries: 5
+    restart: unless-stopped
+volumes:
+  postgres-data:
+  artifact-data:
+  redis-data:

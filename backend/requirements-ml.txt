@@ -1,0 +1,9 @@
+# Install torch separately for your CPU/CUDA host, then these pinned model adapters.
+transformers==4.51.3
+bert-score==0.3.13
+diffusers==0.33.1
+accelerate==1.6.0
+safetensors==0.5.3
+torch-fidelity==0.3.0
+torchvision==0.21.0
+pandas==2.2.3

@@ -1,0 +1,13 @@
+# Requires a CUDA-compatible driver and NVIDIA Container Toolkit; not verified on this host.
+# Build all backend services with INSTALL_ML=true and TORCH_INDEX=https://download.pytorch.org/whl/cu124.
+services:
+  worker-heavy:
+    environment:
+      ML_DEVICE: cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

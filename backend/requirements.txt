@@ -1,0 +1,17 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+sqlalchemy==2.0.40
+pydantic==2.11.3
+sacrebleu==2.5.1
+rouge-score==0.1.2
+numpy==2.2.5
+python-multipart==0.0.20
+psycopg[binary]==3.2.6
+pytest==8.3.5
+httpx==0.28.1
+alembic==1.15.2
+boto3==1.38.5
+Pillow==11.2.1
+nltk==3.10.3
+celery[redis]==5.5.2
+reportlab==4.4.0

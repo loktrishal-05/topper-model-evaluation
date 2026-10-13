@@ -1,0 +1,161 @@
+{
+  "clips": [
+    {
+      "name": "landing-1",
+      "source": "gemini_generated_video_51ca75ce.mp4",
+      "start": 0,
+      "loop": false,
+      "source_sha256": "a03e8da40552da82646545b82c45477c47c17fa5e5a8ab9ca9eef33ebb79c133",
+      "width": 1126,
+      "height": 634,
+      "duration": "8.000000",
+      "bytes": 674667
+    },
+    {
+      "name": "landing-2",
+      "source": "gemini_generated_video_51ca75ce.mp4",
+      "start": 10,
+      "loop": false,
+      "source_sha256": "a03e8da40552da82646545b82c45477c47c17fa5e5a8ab9ca9eef33ebb79c133",
+      "width": 1126,
+      "height": 634,
+      "duration": "8.000000",
+      "bytes": 636722
+    },
+    {
+      "name": "landing-3",
+      "source": "gemini_generated_video_51ca75ce.mp4",
+      "start": 23,
+      "loop": true,
+      "source_sha256": "a03e8da40552da82646545b82c45477c47c17fa5e5a8ab9ca9eef33ebb79c133",
+      "width": 1126,
+      "height": 634,
+      "duration": "8.000000",
+      "bytes": 621583
+    },
+    {
+      "name": "signin-1",
+      "source": "WhatsApp Video 2026-10-13 at 8.03.36 PM.mp4",
+      "start": 0,
+      "loop": true,
+      "source_sha256": "cc4348cbdbcc23c62fe1e219d82cad8fb55a0503205228e0e220e99a7fb1779d",
+      "width": 1126,
+      "height": 634,
+      "duration": "8.000000",
+      "bytes": 349847
+    },
+    {
+      "name": "signin-2",
+      "source": "gemini_generated_video_1372a1f4.mp4",
+      "start": 10,
+      "loop": true,
+      "source_sha256": "85ee0c942fecb2dbabf76f2acc40c4a6decdf6957c760e85141b248874331a14",
+      "width": 562,
+      "height": 316,
+      "duration": "8.000000",
+      "bytes": 167623
+    },
+    {
+      "name": "signup-1",
+      "source": "WhatsApp Video 2026-10-13 at 8.03.36 PM.mp4",
+      "start": 2,
+      "loop": true,
+      "source_sha256": "cc4348cbdbcc23c62fe1e219d82cad8fb55a0503205228e0e220e99a7fb1779d",
+      "width": 1126,
+      "height": 634,
+      "duration": "8.000000",
+      "bytes": 357001
+    },
+    {
+      "name": "signup-2",
+      "source": "gemini_generated_video_d525cce1.mp4",
+      "start": 30,
+      "loop": true,
+      "source_sha256": "203b58a2e20a6fc08f1bb1dac0742510a84684bb4644402734dfd8dbadd742c4",
+      "width": 562,
+      "height": 316,
+      "duration": "8.000000",
+      "bytes": 143819
+    }
+  ],
+  "icons": [
+    {
+      "name": "logo",
+      "source": "Topper Data Alignment Logo.png",
+      "bytes": 19896
+    },
+    {
+      "name": "logo-mark",
+      "source": "Connected Data Panels Icon.png",
+      "bytes": 8266
+    },
+    {
+      "name": "projects",
+      "source": "Stacked Isometric Sample Trays.png",
+      "bytes": 10024
+    },
+    {
+      "name": "overview",
+      "source": "Ascending Teal Bar Chart Icon.png",
+      "bytes": 3970
+    },
+    {
+      "name": "experiments",
+      "source": "Minimal Mint Chemistry Flask Icon.png",
+      "bytes": 5664
+    },
+    {
+      "name": "datasets",
+      "source": "datasets.png",
+      "bytes": 9598
+    },
+    {
+      "name": "models",
+      "source": "Isometric Mint Cube Icon.png",
+      "bytes": 5730
+    },
+    {
+      "name": "artifacts",
+      "source": "artifacts.png",
+      "bytes": 8858
+    },
+    {
+      "name": "review",
+      "source": "review.png",
+      "bytes": 11772
+    },
+    {
+      "name": "reports",
+      "source": "reports.png",
+      "bytes": 3290
+    },
+    {
+      "name": "activity",
+      "source": "Minimalist Teal Clock Icon.png",
+      "bytes": 7434
+    },
+    {
+      "name": "operations",
+      "source": "operations.png",
+      "bytes": 9786
+    },
+    {
+      "name": "compare",
+      "source": "Symmetrical Teal Comparison Panels.png",
+      "bytes": 6690
+    },
+    {
+      "name": "settings",
+      "source": "settings.png",
+      "bytes": 8078
+    }
+  ],
+  "excluded": {
+    "original dark clips": "Light-theme mismatch",
+    "6_54PM clip": "Faces visible",
+    "AI Analytics Icon Grid.png": "Dark composite sheet, individual supplied icons used",
+    "Flat Sliders Settings Icon.png": "Original checkerboard replaced by a cleaned transparent settings icon",
+    "WhatsApp Video 2026-10-13 at 8.09.05 PM.mp4": "Duplicate laboratory footage",
+    "gemini_generated_video_3a2d8ab0.mp4 and b2daa294.mp4": "Earlier cumulative versions of final 51ca75ce story"
+  }
+}

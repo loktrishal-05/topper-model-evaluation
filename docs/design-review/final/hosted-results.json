@@ -1,0 +1,64 @@
+{
+  "url": "https://topper-model-evaluation.netlify.app",
+  "checks": [
+    {
+      "name": "Published landing returns 200",
+      "passed": true
+    },
+    {
+      "name": "Landing headline is visible",
+      "passed": true
+    },
+    {
+      "name": "Published poster loads",
+      "passed": true
+    },
+    {
+      "name": "/sign-in returns 200 with explicit preview notice",
+      "passed": true
+    },
+    {
+      "name": "/sign-in cannot submit credentials",
+      "passed": true
+    },
+    {
+      "name": "/sign-in hides unavailable demo login",
+      "passed": true
+    },
+    {
+      "name": "/workbench returns 200 with explicit preview notice",
+      "passed": true
+    },
+    {
+      "name": "/workbench cannot submit credentials",
+      "passed": true
+    },
+    {
+      "name": "/workbench hides unavailable demo login",
+      "passed": true
+    },
+    {
+      "name": "Team access route returns 200",
+      "passed": true
+    },
+    {
+      "name": "Mobile access page fits viewport",
+      "passed": true
+    },
+    {
+      "name": "Preview makes no backend requests",
+      "passed": true
+    },
+    {
+      "name": "Published preview has no console errors",
+      "passed": true
+    },
+    {
+      "name": "Published preview has no uncaught errors",
+      "passed": true
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "apiRequests": []
+}

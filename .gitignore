@@ -1,0 +1,61 @@
+# Installed dependencies and local build output
+node_modules/
+.venv/
+venv/
+.next/
+.next-dev/
+.next-preview/
+out/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secrets: commit templates only
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+credentials*.json
+
+# Private application state, uploaded artifacts, models and backups
+/data/
+/backups/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+
+# Tool state, logs and generated test output
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage/
+test-results/
+playwright-report/
+.playwright-mcp/
+.impeccable/
+.netlify/
+*.log
+docs/TOPPER_NOTEBOOKLM_SOURCE_PACK/
+docs/*.zip
+docs/design-review/final/page@*.webm
+docs/design-review/final/*-debug.png
+docs/design-review/final/hero-scroll-frame.jpg
+docs/design-review/*-desktop.png
+docs/design-review/*-check.jpg
+docs/design-review/*.jpg
+docs/design-review/new-assets/
+assets/brand-sources/clean-icons.png
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

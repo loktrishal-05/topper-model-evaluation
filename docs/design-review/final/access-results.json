@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "name": "Successful landing has zero console errors",
+      "passed": true
+    },
+    {
+      "name": "Landing navigation receives keyboard focus",
+      "passed": true
+    },
+    {
+      "name": "Team access fits 360px",
+      "passed": true
+    },
+    {
+      "name": "Team access fits 768px",
+      "passed": true
+    },
+    {
+      "name": "Team access fits 1280px",
+      "passed": true
+    },
+    {
+      "name": "Team access fits 1920px",
+      "passed": true
+    },
+    {
+      "name": "Auth video pause is keyboard reachable",
+      "passed": true
+    },
+    {
+      "name": "Keyboard pauses auth video",
+      "passed": true
+    },
+    {
+      "name": "Demo sign-in is keyboard reachable",
+      "passed": true
+    },
+    {
+      "name": "Keyboard-only demo authentication succeeds",
+      "passed": true
+    },
+    {
+      "name": "Authenticated dashboard has zero console errors",
+      "passed": true
+    },
+    {
+      "name": "No uncaught errors in supplementary run",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "responses": []
+}

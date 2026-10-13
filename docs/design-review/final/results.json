@@ -1,0 +1,263 @@
+{
+  "checks": [
+    {
+      "name": "Landing fits 360px",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "scrollWidth": 360
+      }
+    },
+    {
+      "name": "Landing fits 768px",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "scrollWidth": 768
+      }
+    },
+    {
+      "name": "Landing fits 1280px",
+      "passed": true,
+      "detail": {
+        "width": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "Landing fits 1920px",
+      "passed": true,
+      "detail": {
+        "width": 1920,
+        "scrollWidth": 1920
+      }
+    },
+    {
+      "name": "Product preview is interactive",
+      "passed": true
+    },
+    {
+      "name": "Password visibility control",
+      "passed": true
+    },
+    {
+      "name": "Invalid sign-in has an inline alert",
+      "passed": true
+    },
+    {
+      "name": "Sign-in fits 360px",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "scrollWidth": 360
+      }
+    },
+    {
+      "name": "Sign-in fits 768px",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "scrollWidth": 768
+      }
+    },
+    {
+      "name": "Sign-in fits 1280px",
+      "passed": true,
+      "detail": {
+        "width": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "Sign-in fits 1920px",
+      "passed": true,
+      "detail": {
+        "width": 1920,
+        "scrollWidth": 1920
+      }
+    },
+    {
+      "name": "Demo sign-in opens authenticated dashboard",
+      "passed": true
+    },
+    {
+      "name": "Dashboard fits 360px",
+      "passed": true,
+      "detail": {
+        "width": 360,
+        "scrollWidth": 360
+      }
+    },
+    {
+      "name": "Synthetic disclosure remains visible at 360px",
+      "passed": true
+    },
+    {
+      "name": "Dashboard fits 768px",
+      "passed": true,
+      "detail": {
+        "width": 768,
+        "scrollWidth": 768
+      }
+    },
+    {
+      "name": "Synthetic disclosure remains visible at 768px",
+      "passed": true
+    },
+    {
+      "name": "Dashboard fits 1280px",
+      "passed": true,
+      "detail": {
+        "width": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "Synthetic disclosure remains visible at 1280px",
+      "passed": true
+    },
+    {
+      "name": "Dashboard fits 1920px",
+      "passed": true,
+      "detail": {
+        "width": 1920,
+        "scrollWidth": 1920
+      }
+    },
+    {
+      "name": "Synthetic disclosure remains visible at 1920px",
+      "passed": true
+    },
+    {
+      "name": "Real keyboard search shortcut",
+      "passed": true
+    },
+    {
+      "name": "Status filter updates",
+      "passed": true
+    },
+    {
+      "name": "Metric and slice update chart table",
+      "passed": true
+    },
+    {
+      "name": "Workflow board is actionable without invented drag transitions",
+      "passed": true
+    },
+    {
+      "name": "Drawer focuses its close control",
+      "passed": true
+    },
+    {
+      "name": "Real Escape closes drawer and restores focus",
+      "passed": true
+    },
+    {
+      "name": "Comparison tabs support arrow-key navigation",
+      "passed": true
+    },
+    {
+      "name": "Real reduced-motion emulation uses static readable chapters",
+      "passed": true,
+      "detail": {
+        "matches": true,
+        "videos": 0,
+        "beats": [
+          "visible",
+          "visible",
+          "visible"
+        ],
+        "position": "relative"
+      }
+    },
+    {
+      "name": "Blocked video retains poster and usable CTA",
+      "passed": true
+    },
+    {
+      "name": "Later chapters still play after the first video fails",
+      "passed": true
+    },
+    {
+      "name": "Desktop LCP below 2.5 seconds",
+      "passed": true,
+      "detail": {
+        "lcpMs": 492,
+        "cls": 0.01821792543199327
+      }
+    },
+    {
+      "name": "Slow 3G approximation keeps landing readable",
+      "passed": true,
+      "detail": {
+        "lcpMs": 2880,
+        "cls": 0,
+        "heading": "Make your next model decision defensible."
+      }
+    },
+    {
+      "name": "No uncaught JavaScript errors",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    {
+      "page": "http://localhost:3011/sign-in",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "page": "http://localhost:3011/sign-in",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "page": "http://localhost:3011/",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "page": "http://localhost:3011/",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "page": "http://localhost:3011/",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "page": "http://localhost:3011/",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    }
+  ],
+  "performance": {
+    "desktop": {
+      "lcpMs": 492,
+      "cls": 0.01821792543199327
+    },
+    "slow3g": {
+      "lcpMs": 2880,
+      "cls": 0,
+      "heading": "Make your next model decision defensible."
+    }
+  },
+  "screenshots": [
+    "landing-360.png",
+    "landing-768.png",
+    "landing-1280.png",
+    "landing-1920.png",
+    "section-statement.png",
+    "section-dashboard-reveal.png",
+    "section-landing-flow.png",
+    "section-landing-features.png",
+    "section-landing-closing.png",
+    "signin-360.png",
+    "signin-1280.png",
+    "dashboard-360.png",
+    "dashboard-1280.png",
+    "reduced-motion.png",
+    "missing-video.png",
+    "slow-3g.png"
+  ],
+  "recordings": [
+    "hero-scroll.webm"
+  ]
+}
