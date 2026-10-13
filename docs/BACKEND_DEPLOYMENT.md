@@ -1,53 +1,48 @@
-# Full online deployment: prepared configuration
+# Backend-connected deployment
 
-The current Netlify frontend preview remains live while the backend is prepared. No authenticated backend service or storage has been provisioned yet.
+Render CLI authorization succeeded. The free Python-service blueprint passed Render semantic validation. A dedicated TOPPER PostgreSQL database was provisioned through the existing Netlify Free account and a real TLS connection was verified. The account has a hard credit limit with auto top-up disabled; no paid plan was enabled.
 
 ## Hosting layout
 
-1. Netlify: the existing site, using its Next.js adapter and a same-origin `/api` proxy.
-2. Render: a free Docker web service running FastAPI and the local CPU evaluator.
-3. A dedicated persistent PostgreSQL database: supply its connection string privately; do not use an existing unrelated application's database.
-4. Private S3-compatible storage: supply a private bucket and backend-only credentials. A free compatible provider can be used if its current account plan supports the S3 API.
+- Netlify: the existing frontend, with the Next.js adapter and same-origin API proxy after cutover.
+- Render: a free Python 3.11 service running FastAPI and the local CPU evaluator.
+- Netlify PostgreSQL: persistent accounts, experiment evidence, reports and bounded private artifact objects.
 
-`render.yaml` creates only the free API service. It does not create a paid disk or a time-limited Render database. Free Render services can sleep; local files are ephemeral. Heavy model inference is disabled on this free profile. Text evaluation with imported outputs remains supported; unavailable required ML metrics cannot pass release gates.
+The `database` artifact backend stores validated, checksum-protected objects in `artifact_objects` using additive migration `0007_artifact_objects`. It preserves the 8 MB limit, private owner/project authorization, account-bound download tickets, and rejection of overwrites. Application restarts do not depend on files on the temporary Render disk. Existing local and S3 backends remain available.
 
-## Required account access and configuration
+For this small deployment, database artifacts avoid another storage account. For large image collections or sustained artifact traffic, select private S3 storage and migrate the objects explicitly. PostgreSQL backups now include database-stored objects; the local SQLite artifact bundle continues to support local filesystem objects only. Do not change storage backends without migrating existing artifacts.
 
-Sign in to https://dashboard.render.com with your GitHub account, then allow Render to read only the private TOPPER repository. The local Render CLI is installed at `.cache/render-cli/bin/render.exe`; it was downloaded from the official v2.29.0 release and checksum-verified. Its executable and future authentication state are not committed.
+## Private configuration
 
-Use the Blueprint setup for `render.yaml`. Supply these values directly in the hosting dashboard:
+Runtime database credentials, the random initial owner password and artifact-signing key are stored only in ignored `.cache/hosted/` files and supplied privately to the hosting service. No credentials are printed, committed, included in frontend variables or copied into team-video sources. The local CLI token remains in Render's user configuration, outside the repository.
 
-| Setting | Meaning |
-|---|---|
-| `DATABASE_URL` | Dedicated external PostgreSQL connection; the launcher selects psycopg and requires TLS |
-| `BOOTSTRAP_EMAIL` | Email for the initial workspace owner |
-| `S3_BUCKET` | Pre-created private bucket |
-| `S3_ENDPOINT_URL` | HTTPS endpoint of compatible storage; leave empty for canonical AWS S3 |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Storage credentials, scoped to this bucket |
+`python -m backend.deploy` validates non-demo mode, secure cookies, exact HTTPS origin, persistent PostgreSQL/TLS, database or private S3 artifacts, private bootstrap/signing values and valid ports. The free profile uses local CPU execution with optional heavyweight ML disabled. Imported-output BLEU/ROUGE evaluation and human evidence remain supported; unavailable required metrics cannot pass release gates.
 
-Render generates the owner password and artifact-signing key. Retrieve the initial owner password privately from the dashboard and change it after signing in. Never put these values in Git, screenshots, team notebooks or chat messages.
+The declarative `render.yaml` prompts for the database URL and owner email and generates secrets when used as a Blueprint. CLI deployment supplies the equivalent private configuration. It creates only a free web service, with no paid disk or expiring Render Postgres instance.
 
-`python -m backend.deploy` checks production configuration before starting Uvicorn. It refuses demo accounts, insecure origins/cookies, SQLite/local artifact storage, weak signing keys, local demo passwords, unsupported free-profile execution settings and invalid ports. Existing local and Compose startup behavior is unchanged.
+## Cutover
 
-## Cutover after backend readiness
+1. Confirm `/api/ready` returns 200 with the current schema and private storage ready.
+2. Set the Netlify build `API_URL` to the HTTPS Render backend origin.
+3. Use `netlify.full.toml` with the preview flag disabled and the Next.js adapter enabled.
+4. Test a draft: owner sign-in/cookies, workspace, an explicitly labeled synthetic verification benchmark, evaluation, artifact upload/download and report export.
+5. Promote only the verified backend-connected build. Keep the current static preview online until then.
 
-1. Verify the service's `/api/ready` returns 200 and confirms database/schema and storage readiness.
-2. Set Netlify `API_URL` to the HTTPS backend origin. Keep `FRONTEND_ORIGIN` equal to the exact public Netlify site origin.
-3. Use `netlify.full.toml` for the backend-connected build, with the preview flag disabled and Next.js adapter enabled. Keep `netlify.toml` unchanged until the backend is actually ready.
-4. Deploy a draft first and test owner sign-in, session cookies through the proxy, workspace loading, dataset import, evaluation, private artifact download and report export.
-5. Promote only the working backend-connected build. Confirm `/sign-in` no longer displays the frontend-preview notice.
+No online-completion claim is made until the actual hosted workflow passes. No existing local database, private artifacts or demo accounts are uploaded.
 
-The free frontend preview is not overwritten merely because deployment configuration exists. No full-online completion claim is made until live authentication and an evaluation workflow pass.
+## Checks
 
-## Verification
+The initial deployment guards passed 16 tests. The added database artifact checks verify persistence across reconnects, content validation, overwrite/path rejection, cleanup, signed downloads and reviewer restrictions. Migration and targeted storage/deployment tests passed. The complete backend suite and real hosted acceptance are reported after each subsequent run; these local assertions alone do not certify deployment.
 
-`backend/tests/test_deploy.py` checks URL normalization and refusal of insecure, incomplete or ephemeral configurations without contacting a real database or storage provider. These checks do not replace live-service acceptance. Render CLI validation and deployment require Render authentication.
+## Free-plan limits
 
-Preparation results: the 16 new deployment tests passed; the complete backend suite passed with 41 tests and two live-service skips. YAML/TOML parsing and assertions verified the free-only service, secret declarations, full-mode adapter settings and unchanged frontend-preview configuration. Render's semantic validation could not run without an authenticated/default workspace. CLI login was started and is waiting for dashboard authorization.
+Render can sleep after inactivity. Netlify database compute, bandwidth and hosting share the account's free credit budget; quota exhaustion can pause the site. Continuous use is not an unlimited free hosting commitment. Model weights and GPU inference are not deployed on the free service. Real licensed benchmarks, target hardware and independent review remain separate scientific acceptance work.
 
-Sources checked 13 October 2026:
+Provider references checked 13 October 2026:
 
 - https://render.com/docs/free
 - https://render.com/docs/blueprint-spec
-- https://render.com/docs/cli
+- https://render.com/docs/your-first-deploy
+- https://docs.netlify.com/build/data-and-storage/netlify-database/api/
+- https://docs.netlify.com/build/data-and-storage/netlify-database/billing-and-usage/
 - https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/

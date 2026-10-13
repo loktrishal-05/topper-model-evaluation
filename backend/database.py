@@ -2,7 +2,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint, create_engine
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, UniqueConstraint, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 Path('data').mkdir(exist_ok=True)
@@ -17,6 +17,12 @@ def now():
 
 class Base(DeclarativeBase):
     pass
+
+
+class ArtifactObject(Base):
+    __tablename__ = 'artifact_objects'
+    storage_key: Mapped[str] = mapped_column(String, primary_key=True)
+    content: Mapped[bytes] = mapped_column(LargeBinary)
 
 
 class User(Base):

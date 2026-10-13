@@ -1,54 +1,44 @@
-# External persistent database and private storage are supplied at setup.
-# No expiring Render Postgres instance or paid disk is created by this blueprint.
+# Free API; persistent PostgreSQL and bounded private database artifacts.
 services:
-  - type: web
-    name: topper-api
-    runtime: docker
-    plan: free
-    region: oregon
-    branch: main
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: .
-    dockerCommand: python -m backend.deploy
-    healthCheckPath: /api/ready
-    envVars:
-      - key: DEMO_MODE
-        value: "false"
-      - key: COOKIE_SECURE
-        value: "true"
-      - key: FRONTEND_ORIGIN
-        value: https://topper-model-evaluation.netlify.app
-      - key: AUTO_MIGRATE
-        value: "true"
-      - key: DATABASE_URL
-        sync: false
-      - key: BOOTSTRAP_EMAIL
-        sync: false
-      - key: BOOTSTRAP_PASSWORD
-        generateValue: true
-      - key: ARTIFACT_SIGNING_KEY
-        generateValue: true
-      - key: ARTIFACT_BACKEND
-        value: s3
-      - key: S3_BUCKET
-        sync: false
-      - key: S3_ENDPOINT_URL
-        sync: false
-      - key: AWS_ACCESS_KEY_ID
-        sync: false
-      - key: AWS_SECRET_ACCESS_KEY
-        sync: false
-      - key: AWS_DEFAULT_REGION
-        value: us-east-1
-      - key: WORKER_BACKEND
-        value: local
-      - key: ENABLE_DISPATCHER
-        value: "true"
-      - key: ENABLE_ML_METRICS
-        value: "false"
-      - key: ML_DEVICE
-        value: cpu
-      - key: OMP_NUM_THREADS
-        value: "1"
-      - key: MKL_NUM_THREADS
-        value: "1"
+- type: web
+  name: topper-api
+  runtime: python
+  plan: free
+  region: oregon
+  branch: main
+  healthCheckPath: /api/ready
+  envVars:
+  - key: DEMO_MODE
+    value: 'false'
+  - key: COOKIE_SECURE
+    value: 'true'
+  - key: FRONTEND_ORIGIN
+    value: https://topper-model-evaluation.netlify.app
+  - key: AUTO_MIGRATE
+    value: 'true'
+  - key: DATABASE_URL
+    sync: false
+  - key: BOOTSTRAP_EMAIL
+    sync: false
+  - key: BOOTSTRAP_PASSWORD
+    generateValue: true
+  - key: ARTIFACT_SIGNING_KEY
+    generateValue: true
+  - key: ARTIFACT_BACKEND
+    value: database
+  - key: WORKER_BACKEND
+    value: local
+  - key: ENABLE_DISPATCHER
+    value: 'true'
+  - key: ENABLE_ML_METRICS
+    value: 'false'
+  - key: ML_DEVICE
+    value: cpu
+  - key: OMP_NUM_THREADS
+    value: '1'
+  - key: MKL_NUM_THREADS
+    value: '1'
+  - key: PYTHON_VERSION
+    value: 3.11.14
+  buildCommand: pip install -r backend/requirements.txt
+  startCommand: python -m backend.deploy

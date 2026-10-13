@@ -25,9 +25,10 @@ def deployment_environment(values):
         raise ValueError('The hosted database connection must require TLS.')
     database = database.set(drivername='postgresql+psycopg').update_query_dict({'sslmode': database.query.get('sslmode', 'require')})
     env['DATABASE_URL'] = database.render_as_string(hide_password=False)
-    if env.get('ARTIFACT_BACKEND') != 's3':
-        raise ValueError('Hosted artifacts require private S3-compatible storage; local files are ephemeral.')
-    for key in ('S3_BUCKET', 'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY', 'BOOTSTRAP_EMAIL'):
+    if env.get('ARTIFACT_BACKEND') not in ('s3', 'database'):
+        raise ValueError('Hosted artifacts require persistent database or private S3 storage; local files are ephemeral.')
+    required = ('BOOTSTRAP_EMAIL',) + (('S3_BUCKET', 'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY') if env['ARTIFACT_BACKEND'] == 's3' else ())
+    for key in required:
         if not env.get(key):
             raise ValueError(f'Set {key} privately in the hosting dashboard.')
     endpoint = env.get('S3_ENDPOINT_URL')

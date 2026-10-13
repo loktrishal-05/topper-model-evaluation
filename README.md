@@ -97,7 +97,7 @@ flowchart TB
         ADAPTER --> METRIC
     end
     DB[(SQLite local / PostgreSQL deployment)]
-    STORE[(Private local / S3 artifacts)]
+    STORE[(Private database / local / S3 artifacts)]
     REPORT[Immutable snapshots]
     U --> UI
     PX --> API
@@ -239,7 +239,7 @@ This exports to `out/`. Run `npm run build` again before starting the normal bac
 
 ### Backend-connected deployment
 
-The checked free-service blueprint (`render.yaml`), production launcher and alternate Netlify configuration are prepared. See [backend deployment instructions](docs/BACKEND_DEPLOYMENT.md). Provisioning is waiting for hosting authentication and persistent database/private-storage configuration; the current preview stays online meanwhile.
+The checked free-service blueprint (`render.yaml`), production launcher and alternate Netlify configuration are prepared. Render is authenticated and a dedicated Netlify PostgreSQL database is provisioned. The free profile persists private artifacts in that database with the existing 8 MB upload limit. See [backend deployment instructions](docs/BACKEND_DEPLOYMENT.md); the preview stays online until the full backend passes live checks.
 
 The complete app needs a Python service, durable database, private artifacts and evaluation workers. A Netlify frontend alone cannot supply them. Build normally with an HTTPS `API_URL` and use the Netlify Next.js adapter, or run the supplied Compose stack behind an HTTPS reverse proxy.
 
@@ -264,7 +264,7 @@ npm.cmd run build
 |---|---|
 | Build, TypeScript and frontend logic | Passed during the frontend phase; checked again for repository preparation |
 | 45 Chrome assertions | Responsive widths, auth, filters, keyboard interaction, reduced motion and video failure handling |
-| Full backend suite | Backend-deployment preparation: 41 passed, 2 service-dependent skips; one third-party deprecation warning |
+| Full backend suite | Backend-deployment preparation: 44 passed, 2 service-dependent skips; one third-party deprecation warning |
 | Existing CPU/service evidence | Recorded in pilot acceptance; not new production certification |
 | GitHub CI | Linux dependency install, frontend checks/builds and backend tests on pushes/PRs |
 

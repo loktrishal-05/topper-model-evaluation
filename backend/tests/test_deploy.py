@@ -29,6 +29,15 @@ def test_hosted_configuration_normalizes_postgres_without_mutating_input():
     assert original['DATABASE_URL'].startswith('postgresql://')
 
 
+def test_hosted_database_artifacts_do_not_need_s3_credentials():
+    env = settings()
+    env['ARTIFACT_BACKEND'] = 'database'
+    for key in ('S3_BUCKET', 'S3_ENDPOINT_URL', 'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY'):
+        env.pop(key)
+    configured, _ = deployment_environment(env)
+    assert configured['ARTIFACT_BACKEND'] == 'database'
+
+
 @pytest.mark.parametrize('key,value', [
     ('DEMO_MODE', 'true'), ('COOKIE_SECURE', 'false'),
     ('FRONTEND_ORIGIN', 'http://localhost:3000'),

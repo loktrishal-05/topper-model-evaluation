@@ -1,5 +1,6 @@
 """Private local/S3 objects with server-generated keys and checked downloads."""
 import hashlib
+import io
 import json
 import os
 import re
@@ -126,13 +127,66 @@ class S3Store:
         self.client.delete_object(Bucket=self.bucket, Key=key)
 
 
+class DatabaseStore:
+    kind = 'database'
+
+    def __init__(self, sessions=None):
+        from backend.database import Session
+        self.sessions = sessions or Session
+
+    def validate_key(self, key):
+        if not KEY_PATTERN.fullmatch(key):
+            raise ValueError('Invalid private object key.')
+
+    def put(self, key, stream, metadata):
+        from sqlalchemy.exc import IntegrityError
+        from backend.database import ArtifactObject
+        self.validate_key(key)
+        stream.seek(0)
+        content = stream.read(MAX_BYTES + 1)
+        if not content or len(content) > MAX_BYTES or len(content) != metadata['size_bytes'] or hashlib.sha256(content).hexdigest() != metadata['sha256']:
+            raise ValueError('Artifact content does not match its validated size and checksum.')
+        with self.sessions() as db:
+            db.add(ArtifactObject(storage_key=key, content=content))
+            try:
+                db.commit()
+            except IntegrityError:
+                db.rollback()
+                raise FileExistsError('An existing artifact cannot be overwritten.') from None
+
+    def read(self, key):
+        from backend.database import ArtifactObject
+        self.validate_key(key)
+        with self.sessions() as db:
+            saved = db.get(ArtifactObject, key)
+            if saved is None:
+                raise FileNotFoundError('Private artifact is unavailable.')
+            return io.BytesIO(saved.content)
+
+    def remove_failed_upload(self, key):
+        from sqlalchemy import delete
+        from backend.database import ArtifactObject
+        self.validate_key(key)
+        with self.sessions() as db:
+            db.execute(delete(ArtifactObject).where(ArtifactObject.storage_key == key))
+            db.commit()
+
+    def check_ready(self):
+        from sqlalchemy import select
+        from backend.database import ArtifactObject
+        with self.sessions() as db:
+            db.execute(select(ArtifactObject.storage_key).limit(1))
+
+
 def create_store():
     backend = os.getenv('ARTIFACT_BACKEND', 'local')
     if backend == 'local':
         return LocalStore(os.getenv('ARTIFACT_ROOT', 'data/artifacts'))
     if backend == 's3':
         return S3Store()
-    raise RuntimeError('ARTIFACT_BACKEND must be local or s3.')
+    if backend == 'database':
+        return DatabaseStore()
+    raise RuntimeError('ARTIFACT_BACKEND must be local, s3 or database.')
 
 
 def verified_download(store, artifact):

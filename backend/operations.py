@@ -19,6 +19,8 @@ def status(db, project_id, store):
     try:
         if store.kind == 's3':
             store.client.head_bucket(Bucket=store.bucket)
+        elif store.kind == 'database':
+            store.check_ready()
         else:
             import tempfile
             with tempfile.TemporaryFile(dir=store.root) as probe:

@@ -230,6 +230,8 @@ def ready(db=Depends(database)):
         store = app.state.artifact_store
         if store.kind == 's3':
             store.client.head_bucket(Bucket=store.bucket)
+        elif store.kind == 'database':
+            store.check_ready()
         else:
             with tempfile.TemporaryFile(dir=store.root) as probe:
                 probe.write(b'ready')

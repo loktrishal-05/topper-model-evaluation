@@ -176,7 +176,7 @@ Local demo startup automatically upgrades versioned schemas. To adopt an older u
 .venv\Scripts\python.exe scripts/migrate.py --adopt-legacy
 ```
 
-Adoption validates the known columns, primary keys, uniqueness, and foreign keys and refuses unrelated schemas. Migration head is `0006_legacy_studies`. Backfills preserve frozen manifests and published reports; historical review assignments gain an explicitly labeled legacy eligibility study so their evidence remains accessible. Normal upgrades use `scripts/migrate.py` without `--adopt-legacy`. Non-demo startup requires a migrated database unless `AUTO_MIGRATE=true`. Compose runs migrations before services start.
+Adoption validates the known columns, primary keys, uniqueness, and foreign keys and refuses unrelated schemas. Migration head is `0007_artifact_objects`; the added table supports optional private database artifacts. Backfills preserve frozen manifests and published reports; historical review assignments gain an explicitly labeled legacy eligibility study so their evidence remains accessible. Normal upgrades use `scripts/migrate.py` without `--adopt-legacy`. Non-demo startup requires a migrated database unless `AUTO_MIGRATE=true`. Compose runs migrations before services start.
 
 ### Offline evidence integrity
 

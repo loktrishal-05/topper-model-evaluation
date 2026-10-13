@@ -9,7 +9,7 @@ from sqlalchemy import inspect
 from backend.migrations.legacy_schema import TABLE_NAMES, metadata
 from backend.migrations.normalized_schema import TABLE_NAMES as NORMALIZED_NAMES, metadata as normalized_metadata
 
-HEAD = '0006_legacy_studies'
+HEAD = '0007_artifact_objects'
 
 
 def configuration(connection):
