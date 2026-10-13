@@ -1,0 +1,16 @@
+# Use only after the HTTPS backend readiness check succeeds.
+# Set API_URL privately in Netlify's build environment before building.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_PUBLIC_FRONTEND_PREVIEW = "false"
+  NETLIFY_NEXT_PLUGIN_SKIP = "false"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

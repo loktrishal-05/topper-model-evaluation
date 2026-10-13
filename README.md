@@ -239,6 +239,8 @@ This exports to `out/`. Run `npm run build` again before starting the normal bac
 
 ### Backend-connected deployment
 
+The checked free-service blueprint (`render.yaml`), production launcher and alternate Netlify configuration are prepared. See [backend deployment instructions](docs/BACKEND_DEPLOYMENT.md). Provisioning is waiting for hosting authentication and persistent database/private-storage configuration; the current preview stays online meanwhile.
+
 The complete app needs a Python service, durable database, private artifacts and evaluation workers. A Netlify frontend alone cannot supply them. Build normally with an HTTPS `API_URL` and use the Netlify Next.js adapter, or run the supplied Compose stack behind an HTTPS reverse proxy.
 
 Compose binds the web service to loopback, performs migrations before startup, and requires private bootstrap/database/broker/signing configuration:
@@ -262,7 +264,7 @@ npm.cmd run build
 |---|---|
 | Build, TypeScript and frontend logic | Passed during the frontend phase; checked again for repository preparation |
 | 45 Chrome assertions | Responsive widths, auth, filters, keyboard interaction, reduced motion and video failure handling |
-| Full backend suite | Repository-preparation rerun: 25 passed, 2 service-dependent skips; one third-party deprecation warning |
+| Full backend suite | Backend-deployment preparation: 41 passed, 2 service-dependent skips; one third-party deprecation warning |
 | Existing CPU/service evidence | Recorded in pilot acceptance; not new production certification |
 | GitHub CI | Linux dependency install, frontend checks/builds and backend tests on pushes/PRs |
 
