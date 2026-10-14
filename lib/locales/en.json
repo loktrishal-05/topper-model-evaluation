@@ -781,5 +781,7 @@
   "Close import": "Close import",
   "Close registration": "Close registration",
   "Register version": "Register version",
-  "Registering…": "Registering…"
+  "Registering…": "Registering…",
+  "Public demo workspace: shared with all visitors. Use sample data only.": "Public demo workspace: shared with all visitors. Use sample data only.",
+  "Public demo account settings are fixed so everyone can keep using the demo.": "Public demo account settings are fixed so everyone can keep using the demo."
 }

@@ -781,5 +781,7 @@
   "Close import": "आयात बंद करें",
   "Close registration": "पंजीकरण बंद करें",
   "Register version": "संस्करण पंजीकृत करें",
-  "Registering…": "पंजीकरण हो रहा है…"
+  "Registering…": "पंजीकरण हो रहा है…",
+  "Public demo workspace: shared with all visitors. Use sample data only.": "सार्वजनिक डेमो कार्यक्षेत्र: सभी आगंतुकों के साथ साझा है। केवल नमूना डेटा का उपयोग करें।",
+  "Public demo account settings are fixed so everyone can keep using the demo.": "सार्वजनिक डेमो खाते की सेटिंग बदली नहीं जा सकती ताकि सभी डेमो का उपयोग कर सकें।"
 }

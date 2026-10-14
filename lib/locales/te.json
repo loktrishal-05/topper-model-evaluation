@@ -781,5 +781,7 @@
   "Close import": "ఇంపోర్ట్‌ను మూసివేయండి",
   "Close registration": "నమోదు మూసివేయండి",
   "Register version": "సంస్కరణను నమోదు చేయండి",
-  "Registering…": "నమోదు జరుగుతోంది…"
+  "Registering…": "నమోదు జరుగుతోంది…",
+  "Public demo workspace: shared with all visitors. Use sample data only.": "పబ్లిక్ డెమో కార్యస్థలం: సందర్శకులందరితో భాగస్వామ్యం చేయబడుతుంది. నమూనా డేటాను మాత్రమే ఉపయోగించండి.",
+  "Public demo account settings are fixed so everyone can keep using the demo.": "అందరూ డెమోను ఉపయోగించగలిగేలా పబ్లిక్ డెమో ఖాతా సెట్టింగ్‌లను మార్చలేరు."
 }

@@ -13,7 +13,10 @@ from typing import Literal
 
 LANGUAGES = {'en': 'English', 'ta': 'Tamil', 'hi': 'Hindi', 'te': 'Telugu'}
 GUIDE = '''TOPPER is a model-evaluation workbench. Its workflow is Freeze, Compare, Review, Publish.
-Owners sign in with a privately provisioned account. Public self-registration and hosted demo login are disabled.
+Owners sign in with a privately provisioned account. Public self-registration is disabled.
+Visitors can click Use demo account on the sign-in page to fill public demo credentials, then click Open workbench.
+The public demo is a separate shared workspace with synthetic samples; never upload private data there.
+Public demo account settings are fixed so visitors cannot change its password or manage memberships.
 Projects & account selects projects, creates projects, manages memberships and changes passwords.
 Datasets imports versioned JSON/JSONL/CSV benchmarks. Model registry registers immutable baseline/candidate versions.
 New experiment freezes the comparison contract and queues evaluation. Imported text outputs support corpus BLEU and ROUGE.

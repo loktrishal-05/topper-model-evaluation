@@ -19,13 +19,17 @@ EXAMPLES = [
 ]
 
 
-def seed_demo(db):
-    if db.scalar(select(Dataset).where(Dataset.synthetic == True)):
+# Intentionally public credentials for the isolated visitor workspace.
+PUBLIC_DEMO_CREDENTIALS = {'email': 'demo@topper.example', 'password': 'topper-public-demo-2026'}
+
+
+def seed_demo(db, project_id='default'):
+    if db.scalar(select(Dataset).where(Dataset.synthetic == True, Dataset.project_id == project_id)):
         return
     cases = [{'id': f'case-{i+1:03}', 'input': row[0], 'reference': row[1], 'baseline': row[2], 'candidate': row[3], 'tags': row[4]} for i, row in enumerate(EXAMPLES)]
-    dataset = Dataset(id=str(uuid4()), name='Everyday summaries · smoke benchmark', task='summarization', checksum=digest(cases), cases=cases, health=dataset_health(cases), synthetic=True)
-    baseline = Model(id=str(uuid4()), name='Atlas 1.0', provider='Synthetic imported outputs', revision='demo-baseline-v1', config={'temperature': 0, 'source': 'authored demo'})
-    candidate = Model(id=str(uuid4()), name='Atlas 1.1', provider='Synthetic imported outputs', revision='demo-candidate-v1', config={'temperature': 0, 'source': 'authored demo'})
+    dataset = Dataset(id=str(uuid4()), project_id=project_id, name='Everyday summaries · smoke benchmark', task='summarization', checksum=digest(cases), cases=cases, health=dataset_health(cases), synthetic=True)
+    baseline = Model(id=str(uuid4()), project_id=project_id, name='Atlas 1.0', provider='Synthetic imported outputs', revision='demo-baseline-v1', config={'temperature': 0, 'source': 'authored demo'})
+    candidate = Model(id=str(uuid4()), project_id=project_id, name='Atlas 1.1', provider='Synthetic imported outputs', revision='demo-candidate-v1', config={'temperature': 0, 'source': 'authored demo'})
     db.add_all([dataset, baseline, candidate])
     db.flush()
     gates = {'min_cases': 30, 'quality_metric': 'rougeL', 'min_delta': 0.02, 'require_ci': True, 'min_reviewers': 2, 'min_review_cases': 5, 'protected_slices': ['safety']}
@@ -33,7 +37,7 @@ def seed_demo(db):
     manifest['metric_contract'] = metric_contract(manifest['metrics'])
     manifest['uncertainty_contract'] = {'method': 'paired percentile bootstrap', 'resamples': 250, 'confidence': 0.95, 'case_pairing': 'single generation per model per case'}
     manifest['checksum'] = digest(manifest)
-    experiment = Experiment(id=str(uuid4()), name='Atlas 1.1 · summary quality', dataset_id=dataset.id, manifest=manifest)
+    experiment = Experiment(id=str(uuid4()), project_id=project_id, name='Atlas 1.1 · summary quality', dataset_id=dataset.id, manifest=manifest)
     db.add(experiment)
     db.flush()
     db.add(Job(id=str(uuid4()), experiment_id=experiment.id))

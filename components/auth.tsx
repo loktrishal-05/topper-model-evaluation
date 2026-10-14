@@ -25,9 +25,10 @@ export function Login({ onLogin }: { onLogin: (user: User) => Promise<void> }) {
   const [shown, setShown] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [demo, setDemo] = useState(false);
+  const [demo, setDemo] = useState<{ email: string; password: string } | null>(null);
+  const [publicDemo, setPublicDemo] = useState(false);
   const c = copy.auth;
-  const health = () => api<{ demo_mode: boolean }>('/health').then(result => { setDemo(result.demo_mode); setError(''); }).catch(() => setError(c.offline));
+  const health = () => api<{ demo_mode: boolean; public_demo?: boolean; demo_credentials?: { email: string; password: string } }>('/health').then(result => { setDemo(result.demo_credentials || (result.demo_mode ? { email: 'demo@topper.local', password: 'topper-demo-2026' } : null)); setPublicDemo(!!result.public_demo); setError(''); }).catch(() => setError(c.offline));
   useEffect(() => { if (!frontendPreview) void health(); }, []);
   const signIn = async (address: string, secret: string) => {
     if (busy) return;
@@ -46,7 +47,7 @@ export function Login({ onLogin }: { onLogin: (user: User) => Promise<void> }) {
           {error && <div className="auth-error" role="alert">{error}{error === c.offline && <button type="button" className="text-button" onClick={() => void health()}>{c.retry}</button>}</div>}
           <button type="submit" className="button primary full" disabled={busy || frontendPreview}>{busy ? c.busy : c.submit}<ArrowUpRight size={19} /></button>
         </form>
-        {demo && <div className="auth-demo"><button className="button full" disabled={busy} onClick={() => { setEmail('demo@topper.local'); setPassword('topper-demo-2026'); void signIn('demo@topper.local', 'topper-demo-2026'); }}><Flask size={19} />{c.demo}</button><p>{c.demoNote}</p></div>}
+        {demo && <div className="auth-demo"><button type="button" className="button full" disabled={busy} onClick={() => { setEmail(demo.email); setPassword(demo.password); setError(''); }}><Flask size={19} />{c.demoFill}</button><p>{publicDemo ? t('Public demo workspace: shared with all visitors. Use sample data only.') : c.demoNote}</p></div>}
         <div className="auth-access"><span>{c.join}</span><Link href="/sign-up">{c.access}<ArrowUpRight size={15} /></Link></div>
       </section>
     </div>

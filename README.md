@@ -9,7 +9,9 @@
 
 TOPPER is a model-evaluation workbench for comparing baseline and candidate models, collecting independent human judgments, and preserving the evidence behind release decisions. It brings versioned benchmarks, measured comparisons, blinded review, policy gates and immutable reports into one workspace.
 
-**Live application:** [topper-model-evaluation.netlify.app](https://topper-model-evaluation.netlify.app) · **API readiness:** [topper-api.onrender.com/api/ready](https://topper-api.onrender.com/api/ready). Sign in with a privately provisioned workspace account; public demo credentials are disabled.
+**Live application:** [topper-model-evaluation.netlify.app](https://topper-model-evaluation.netlify.app) · **API readiness:** [topper-api.onrender.com/api/ready](https://topper-api.onrender.com/api/ready). Click **Use demo account** on the sign-in page to fill the public demo credentials, then click **Open workbench**. Private workspace accounts remain separately provisioned.
+
+The public demo is an isolated workspace shared by all visitors, with synthetic sample data. Visitors can try datasets, models, experiments and reports; account and membership settings stay fixed. Use sample data only because other demo visitors can see this workspace. Hosting enables it with `PUBLIC_DEMO_ENABLED=true`; setting this to `false` hides the credentials and disables the shared account.
 
 **A completed evaluation is not a release approval.** Execution status, measured quality, evidence sufficiency and release verdicts remain separately inspectable.
 

@@ -22,7 +22,7 @@ from sqlalchemy import delete, select, update
 from sqlalchemy.exc import IntegrityError
 
 from backend.database import Adjudication, Artifact, Audit, Dataset, DatasetCase, Experiment, Failure, GateException, Generation, HumanStudy, Job, LoginSession, LoginLimit, Membership, MetricRecord, Model, Project, Rating, RatingCorrection, Report, Session, User, engine
-from backend.demo import seed_demo
+from backend.demo import PUBLIC_DEMO_CREDENTIALS, seed_demo
 from backend.evaluation import METRICS, dataset_health, decision, digest, metric_contract
 from backend.schemas import AdjudicationInput, CorrectionInput, DatasetInput, ExceptionInput, ExperimentInput, FailureInput, GateInput, LoginInput, MemberInput, MembershipInput, ModelInput, PasswordInput, ProjectInput, RatingInput, StudyInput
 from backend.human_studies import adjudication_status, create_study, effective_ratings, weighted_agreement
@@ -35,6 +35,7 @@ from backend.request_limits import BodyLimitMiddleware
 from backend.assistant import router as assistant_router
 
 DEMO = os.getenv('DEMO_MODE', 'true').lower() == 'true'
+PUBLIC_DEMO = os.getenv('PUBLIC_DEMO_ENABLED', 'false').lower() == 'true'
 ORIGIN = os.getenv('FRONTEND_ORIGIN', 'http://localhost:3000')
 SECURE = os.getenv('COOKIE_SECURE', 'false').lower() == 'true'
 login_attempts = defaultdict(list)
@@ -86,6 +87,16 @@ async def lifespan(app):
                     db.add(Project(id=account.project_id, name='Evaluation lab'))
                     db.flush()
                 db.add(Membership(project_id=account.project_id, user_id=account.id, role=account.role))
+        visitor = db.scalar(select(User).where(User.email == PUBLIC_DEMO_CREDENTIALS['email']))
+        if PUBLIC_DEMO and not visitor:
+            db.add(Project(id='public-demo', name='Public demo · sample data only'))
+            visitor = User(id=uid(), email=PUBLIC_DEMO_CREDENTIALS['email'], name='Demo visitor', password=password_hash(PUBLIC_DEMO_CREDENTIALS['password']), role='owner', project_id='public-demo')
+            db.add(visitor)
+            db.flush()
+            db.add(Membership(project_id='public-demo', user_id=visitor.id, role='owner'))
+            seed_demo(db, 'public-demo')
+        if visitor:
+            visitor.disabled = not PUBLIC_DEMO
         backfill_all(db)
         db.commit()
     recover()
@@ -142,6 +153,8 @@ def current_user(request: Request, db=Depends(database)):
     user = db.get(User, session.user_id)
     if not user or user.disabled:
         raise HTTPException(401, 'Account no longer exists.')
+    if user.email == PUBLIC_DEMO_CREDENTIALS['email'] and request.method == 'POST' and (request.url.path in ['/api/auth/password', '/api/auth/revoke-sessions', '/api/projects', '/api/projects/memberships'] or request.url.path.startswith('/api/members')):
+        raise HTTPException(403, 'Public demo account settings are fixed so everyone can keep using the demo.')
     membership = db.get(Membership, (session.project_id or user.project_id, user.id))
     if not membership:
         raise HTTPException(403, 'Project membership was revoked. Sign in to an authorized project.')
@@ -213,7 +226,7 @@ def governed_decision(db, experiment, policy=None):
 
 @app.get('/api/health')
 def health():
-    return {'status': 'ok', 'version': '0.3.0', 'demo_mode': DEMO, 'worker': os.getenv('WORKER_BACKEND', 'local'), 'capabilities': METRICS, 'schema_revision': HEAD, 'artifact_backend': app.state.artifact_store.kind}
+    return {'status': 'ok', 'version': '0.3.0', 'demo_mode': DEMO, 'public_demo': PUBLIC_DEMO, 'demo_credentials': PUBLIC_DEMO_CREDENTIALS if PUBLIC_DEMO else None, 'worker': os.getenv('WORKER_BACKEND', 'local'), 'capabilities': METRICS, 'schema_revision': HEAD, 'artifact_backend': app.state.artifact_store.kind}
 
 
 @app.get('/api/system')
@@ -284,12 +297,12 @@ def login(body: LoginInput, request: Request, response: Response, db=Depends(dat
     audit(db, user, 'Signed in', user.email)
     db.commit()
     response.set_cookie('topper_session', token, httponly=True, secure=SECURE, samesite='strict', max_age=43200, path='/')
-    return {**serialize(user, ('password',)), 'project_id': membership.project_id, 'role': membership.role}
+    return {**serialize(user, ('password',)), 'project_id': membership.project_id, 'role': membership.role, 'public_demo': user.email == PUBLIC_DEMO_CREDENTIALS['email']}
 
 
 @app.get('/api/auth/me')
 def me(user=Depends(current_user)):
-    return serialize(user, ('password',))
+    return {**serialize(user, ('password',)), 'public_demo': user.email == PUBLIC_DEMO_CREDENTIALS['email']}
 
 
 @app.post('/api/auth/password')
@@ -395,7 +408,7 @@ def workspace(user=Depends(current_user), db=Depends(database)):
     reports = db.scalars(select(Report).where(Report.project_id == user.project_id).order_by(Report.created_at.desc())).all()
     events = db.scalars(select(Audit).where(Audit.project_id == user.project_id).order_by(Audit.created_at.desc()).limit(30)).all()
     members = db.execute(select(User, Membership).join(Membership, Membership.user_id == User.id).where(Membership.project_id == user.project_id)).all()
-    return {'name': db.get(Project, user.project_id).name, 'datasets': [serialize(d, ('cases',)) for d in datasets], 'models': [serialize(m) for m in models], 'experiments': [summary(db, e) for e in experiments], 'reports': [serialize(r, ('snapshot',)) for r in reports], 'audit': [serialize(a) for a in events], 'members': [{**serialize(account, ('password',)), 'role': membership.role} for account, membership in members] if user.role == 'owner' else [], 'capabilities': METRICS, 'demo_mode': DEMO}
+    return {'name': db.get(Project, user.project_id).name, 'datasets': [serialize(d, ('cases',)) for d in datasets], 'models': [serialize(m) for m in models], 'experiments': [summary(db, e) for e in experiments], 'reports': [serialize(r, ('snapshot',)) for r in reports], 'audit': [serialize(a) for a in events], 'members': [{**serialize(account, ('password',)), 'role': membership.role} for account, membership in members] if user.role == 'owner' else [], 'capabilities': METRICS, 'demo_mode': DEMO or user.email == PUBLIC_DEMO_CREDENTIALS['email']}
 
 
 def save_dataset(body, user, db):

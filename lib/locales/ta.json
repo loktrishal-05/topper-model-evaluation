@@ -781,5 +781,7 @@
   "Close import": "இறக்குமதியை மூடு",
   "Close registration": "பதிவு மூடு",
   "Register version": "பதிப்பு பதிவு",
-  "Registering…": "பதிவு செய்யப்படுகிறது…"
+  "Registering…": "பதிவு செய்யப்படுகிறது…",
+  "Public demo workspace: shared with all visitors. Use sample data only.": "பொது டெமோ பணியிடம்: அனைத்து பார்வையாளர்களும் பகிர்ந்து பயன்படுத்துகின்றனர். மாதிரித் தரவை மட்டும் பயன்படுத்தவும்.",
+  "Public demo account settings are fixed so everyone can keep using the demo.": "அனைவரும் தொடர்ந்து டெமோவைப் பயன்படுத்த பொதுக் கணக்கின் அமைப்புகளை மாற்ற முடியாது."
 }

@@ -1,4 +1,4 @@
-export type User = { id: string; email: string; name: string; role: 'owner' | 'reviewer'; project_id: string };
+export type User = { id: string; email: string; name: string; role: 'owner' | 'reviewer'; project_id: string; public_demo?: boolean };
 export type Case = { id: string; input: string; reference: string; baseline: string; candidate: string; tags: string[]; baseline_artifact?: string; candidate_artifact?: string; reference_artifacts?: string[] };
 export type Dataset = { id: string; name: string; task: string; version: number; checksum: string; synthetic: boolean; health: { count: number; duplicate_inputs: number; slices: Record<string, number>; warnings: string[]; reference_collection?: { real_images: boolean; suitability: string } }; created_at: string };
 export type Model = { id: string; name: string; revision: string; provider: string; config: Record<string, unknown> };

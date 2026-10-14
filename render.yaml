@@ -10,6 +10,8 @@ services:
   envVars:
   - key: DEMO_MODE
     value: 'false'
+  - key: PUBLIC_DEMO_ENABLED
+    value: 'true'
   - key: COOKIE_SECURE
     value: 'true'
   - key: FRONTEND_ORIGIN
