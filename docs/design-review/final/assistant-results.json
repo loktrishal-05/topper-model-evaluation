@@ -1,0 +1,78 @@
+{
+  "url": "http://localhost:3012",
+  "checks": [
+    {
+      "name": "en: real Groq streamed reply",
+      "passed": true
+    },
+    {
+      "name": "en: reply uses expected script",
+      "passed": true
+    },
+    {
+      "name": "en: grounded guide citation",
+      "passed": true
+    },
+    {
+      "name": "en: speech language dispatch (stub)",
+      "passed": true
+    },
+    {
+      "name": "ta: real Groq streamed reply",
+      "passed": true
+    },
+    {
+      "name": "ta: reply uses expected script",
+      "passed": true
+    },
+    {
+      "name": "ta: grounded guide citation",
+      "passed": true
+    },
+    {
+      "name": "ta: speech language dispatch (stub)",
+      "passed": true
+    },
+    {
+      "name": "hi: real Groq streamed reply",
+      "passed": true
+    },
+    {
+      "name": "hi: reply uses expected script",
+      "passed": true
+    },
+    {
+      "name": "hi: grounded guide citation",
+      "passed": true
+    },
+    {
+      "name": "hi: speech language dispatch (stub)",
+      "passed": true
+    },
+    {
+      "name": "te: real Groq streamed reply",
+      "passed": true
+    },
+    {
+      "name": "te: reply uses expected script",
+      "passed": true
+    },
+    {
+      "name": "te: grounded guide citation",
+      "passed": true
+    },
+    {
+      "name": "te: speech language dispatch (stub)",
+      "passed": true
+    },
+    {
+      "name": "Chrome fixture microphone capture + real Groq transcription",
+      "passed": true
+    },
+    {
+      "name": "Voice transcript waits for user review rather than auto-send",
+      "passed": true
+    }
+  ],
+  "speechOutput": "Browser language dispatch tested with a speech-synthesis stub; physical playback requires device voices."
+}

@@ -8,6 +8,7 @@
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "test:frontend": "node scripts/test_frontend.cjs",
+    "test:i18n": "node scripts/check_locales.cjs",
     "test:api": ".venv\\Scripts\\python.exe -m pytest backend/tests -q",
     "build:preview": "node scripts/build_preview.cjs"
   },

@@ -13,6 +13,10 @@ TOPPER is a model-evaluation workbench for comparing baseline and candidate mode
 
 **A completed evaluation is not a release approval.** Execution status, measured quality, evidence sufficiency and release verdicts remain separately inspectable.
 
+The interface supports English, Tamil, Hindi and Telugu; the language selector remembers your choice across pages. The [guide video](https://topper-model-evaluation.netlify.app/guide) includes captions in all four languages. Ask TOPPER provides multilingual product help, microphone transcription and spoken replies when your device has a voice for the selected language. Review a voice transcript before sending it.
+
+Configure `GROQ_API_KEY` privately on the API server to enable the assistant. Defaults are `GROQ_CHAT_MODEL=openai/gpt-oss-120b` and `GROQ_AUDIO_MODEL=whisper-large-v3-turbo`. Messages and recorded audio are sent to Groq on submission; private workspace evidence is not automatically included. The assistant explains the application and cannot modify projects or approve releases. Chat history stays in the open browser session and can be cleared.
+
 [Architecture](#system-architecture) · [Workflow](#evaluation-workflow) · [Local setup](#run-locally) · [Deployment](#deployment) · [Verification](#verification) · [Operations](docs/OPERATIONS.md)
 
 ![TOPPER cinematic landing](docs/design-review/final/landing-1280.png)
@@ -114,7 +118,7 @@ flowchart TB
     REPORT --> DB
 ```
 
-**Frontend:** Next.js App Router, React, TypeScript, native CSS, Phosphor icons, GSAP/ScrollTrigger, Lenis and Recharts. English copy is centralized in `lib/i18n.ts` and `lib/ui-strings.ts`.
+**Frontend:** Next.js App Router, React, TypeScript, native CSS, Phosphor icons, GSAP/ScrollTrigger, Lenis and Recharts. English copy is centralized in `lib/i18n.ts` and `lib/ui-strings.ts`, with translated catalogs in `lib/locales/`. User-authored evidence and machine identifiers retain their original values.
 
 **Backend:** FastAPI/Pydantic, SQLAlchemy and Alembic; database-backed sessions, project authorization, private artifacts, evaluation workers and report generation.
 

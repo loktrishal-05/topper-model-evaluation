@@ -1,10 +1,13 @@
 'use client';
 
+
+import { useI18n, LanguageSwitcher } from './localization';
 import { strings } from '@/lib/ui-strings';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Archive as ArchiveBox, ArrowUpRight, ChartBar, ClipboardText, ClockCounterClockwise, Cube, Flask, GearSix, ArrowsLeftRight as GitCompare, MagnifyingGlass, Plus, SignOut, Stack, UsersThree, X, CheckCircle } from '@phosphor-icons/react';
+import { Archive as ArchiveBox, ArrowUpRight, ChartBar, ClipboardText, ClockCounterClockwise, Cube, Flask, GearSix, ArrowsLeftRight as GitCompare, MagnifyingGlass, Plus, PlayCircle, SignOut, Stack, UsersThree, X, CheckCircle } from '@phosphor-icons/react';
 import { api } from '@/lib/api';
 import type { User, Workspace } from '@/lib/types';
 import { Badge, Loading, Notice } from './ui';
@@ -21,7 +24,11 @@ import { Brand } from './brand';
 export type View = 'overview' | 'comparison' | 'experiments' | 'datasets' | 'models' | 'artifacts' | 'review' | 'reports' | 'activity' | 'settings' | 'new' | 'projects' | 'operations';
 export type Shared = { workspace: Workspace; refresh: () => Promise<void>; notify: (message: string) => void; navigate: (view: View, id?: string) => void; user: User };
 
-const navigation = [
+
+
+export const Workbench = () => {
+  const { strings, copy, t, locale } = useI18n();
+  const navigation = [
   { id: 'projects', label: strings.s329, icon: Stack },
   { id: 'overview', label: strings.s350, icon: ChartBar },
   { id: 'comparison', label: strings.s351, icon: GitCompare },
@@ -35,7 +42,6 @@ const navigation = [
   { id: 'operations', label: strings.s293, icon: GearSix },
 ] as const;
 
-export const Workbench = () => {
   const router = useRouter();
   const pathname = usePathname();
   const [user, setUser] = useState<User | null>(null);
@@ -85,7 +91,7 @@ export const Workbench = () => {
     return () => window.removeEventListener('keydown', handler);
   }, []);
 
-  if (isChecking) return <div className="boot"><Brand /><Loading text="Opening your workbench…" /></div>;
+  if (isChecking) return <div className="boot"><Brand /><Loading text={t("Opening your workbench…")} /></div>;
   if (!user) return <Login onLogin={async (result) => { await refresh(); setUser(result); setView(result.role === 'reviewer' ? 'review' : 'overview'); router.replace('/workbench'); }} />;
   const shared: Shared | null = workspace ? { workspace, refresh, notify, navigate, user } : null;
   const selected = experimentId || workspace?.experiments[0]?.id;
@@ -102,9 +108,9 @@ export const Workbench = () => {
       <button className="brand" onClick={() => navigate(user.role === 'owner' ? 'overview' : 'review')} aria-label={strings.s365}><Brand /></button>
       <div className="workspace-label"><span className="workspace-avatar">{strings.s366}</span><div>{workspace?.name || 'Project'}<small>{workspace?.demo_mode ? strings.s367 : strings.s368}</small></div></div>
       <nav aria-label={strings.s291}>{navigation.filter((item) => user.role === 'owner' || ['review', 'projects'].includes(item.id)).map(({ id, label, icon: Icon }) => <button key={id} className={`nav-item ${view === id || (id === 'experiments' && view === 'new') ? 'active' : ''}`} onClick={() => navigate(id)} aria-current={view === id ? 'page' : undefined}><img className="nav-art" src={"/brand/" + (id === 'comparison' ? 'compare' : id) + ".webp"} width={28} height={28} alt="" />{label}{id === 'experiments' && <span className="nav-count">{workspace?.experiments.length || 0}</span>}</button>)}</nav>
-      <div className="sidebar-bottom"><div className="local-note"><span className="status-dot" /><div>{strings.s369}<small>{strings.s370}</small></div></div>{user.role === 'owner' && <button className={`nav-item ${view === 'settings' ? 'active' : ''}`} onClick={() => navigate('settings')}><GearSix size={20} />{strings.s363}</button>}<div className="profile"><span className="avatar">{user.name.slice(0, 1)}</span><div>{user.name}<small>{user.role}</small></div><button className="icon-button" aria-label={strings.s364} onClick={async () => { try { await api('/auth/logout', {}); setUser(null); setWorkspace(null); } catch (exc) { setError((exc as Error).message); } }}><SignOut size={19} /></button></div></div>
+      <div className="sidebar-bottom"><div className="local-note"><span className="status-dot" /><div>{strings.s369}<small>{strings.s370}</small></div></div>{user.role === 'owner' && <button className={`nav-item ${view === 'settings' ? 'active' : ''}`} onClick={() => navigate('settings')}><GearSix size={20} />{strings.s363}</button>}<div className="profile"><span className="avatar">{user.name.slice(0, 1)}</span><div>{user.name}<small>{t(user.role)}</small></div><button className="icon-button" aria-label={strings.s364} onClick={async () => { try { await api('/auth/logout', {}); setUser(null); setWorkspace(null); } catch (exc) { setError((exc as Error).message); } }}><SignOut size={19} /></button></div></div>
     </aside>
-    <div className="main-shell"><header className="topbar"><div className="breadcrumbs">{strings.s371}<span>/</span> <strong>{currentNav}</strong></div><div className="topbar-right">{user.role === 'owner' && <div className="search-wrap"><MagnifyingGlass size={18} /><input ref={searchRef} aria-label={strings.s372} placeholder={strings.s373} value={search} onChange={(event) => setSearch(event.target.value)} /><kbd>{strings.s374}</kbd>{search && <div className="search-results">{matches.length ? matches.map((item) => <button key={item.id} onClick={() => navigate('overview', item.id)}>{item.name}<ArrowUpRight size={17} /></button>) : <p>{strings.s375}</p>}</div>}</div>}<Badge value={workspace?.demo_mode ? 'Synthetic demo' : 'Private workspace'} /></div></header>
+    <div className="main-shell"><header className="topbar"><div className="breadcrumbs">{strings.s371}<span>/</span> <strong>{currentNav}</strong></div><div className="topbar-right"><LanguageSwitcher /><Link className="guide-link" href="/guide"><PlayCircle size={20} />{t('Watch the guide')}</Link>{user.role === 'owner' && <div className="search-wrap"><MagnifyingGlass size={18} /><input ref={searchRef} aria-label={strings.s372} placeholder={strings.s373} value={search} onChange={(event) => setSearch(event.target.value)} /><kbd>{strings.s374}</kbd>{search && <div className="search-results">{matches.length ? matches.map((item) => <button key={item.id} onClick={() => navigate('overview', item.id)}>{item.name}<ArrowUpRight size={17} /></button>) : <p>{strings.s375}</p>}</div>}</div>}<Badge value={workspace?.demo_mode ? 'Synthetic demo' : 'Private workspace'} /></div></header>
       <main id="main" tabIndex={-1}>{error && <Notice kind="warning">{error}<button className="text-button" onClick={() => refresh().then(() => setError('')).catch((exc) => setError(exc.message))}>{strings.s376}</button></Notice>}
         {!shared ? <Loading /> : view === 'projects' ? <Projects {...shared} /> : view === 'operations' ? <Operations {...shared} /> : view === 'overview' ? <Dashboard {...shared} /> : view === 'comparison' ? <Comparison {...shared} experimentId={selected} /> : view === 'experiments' ? <Experiments {...shared} /> : view === 'datasets' ? <Datasets {...shared} /> : view === 'models' ? <Models {...shared} /> : view === 'artifacts' ? <ArtifactVault {...shared} /> : view === 'new' ? <NewExperiment {...shared} /> : view === 'review' ? <HumanReview {...shared} /> : view === 'reports' ? <Reports {...shared} /> : view === 'activity' ? <Activity {...shared} /> : <Settings {...shared} />}
       </main><footer className="app-footer"><span>{strings.s377}</span><span>{strings.s378}<span className="status-dot" /></span></footer>

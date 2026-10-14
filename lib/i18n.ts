@@ -1,4 +1,5 @@
-// English is the only shipped locale. Backend evidence and user-authored names retain their original text.
+// Canonical English interface copy; locale catalogs translate it at render time.
+// Evidence, identifiers and user-authored names retain their original text.
 export const copy = {
   brand: 'TOPPER',
   metadata: { title: 'TOPPER — Model evaluation workbench', description: 'Reproducible evidence for better model release decisions.' },

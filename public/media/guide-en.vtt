@@ -1,0 +1,413 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.240
+Hey everyone, welcome to this explainer of the Topper Workbench.
+
+2
+00:00:03.740 --> 00:00:08.679
+Think of our time together today as, well, basically a guided tour of a brand new measurement
+
+3
+00:00:08.679 --> 00:00:13.519
+lab. We've all been working incredibly hard, and it's time to finally step inside, look around,
+
+4
+00:00:13.799 --> 00:00:17.940
+and really get a feel for the tools we're building to make our model evaluations rigorous,
+
+5
+00:00:18.400 --> 00:00:23.439
+transparent, and completely traceable. It all starts with this practical, yet honestly
+
+6
+00:00:23.439 --> 00:00:27.359
+incredibly challenging question. If we want to replace our current AI model,
+
+7
+00:00:27.359 --> 00:00:32.899
+how do we actually know the new one is better? I mean, it sounds simple, right? But the reality is
+
+8
+00:00:32.899 --> 00:00:38.500
+one average score cannot adequately establish quality or safety. An aggregate metric might
+
+9
+00:00:38.500 --> 00:00:43.699
+look fantastic on paper, but it can so easily hide critical safety failures or just a total
+
+10
+00:00:43.699 --> 00:00:48.160
+lack of independent review. We absolutely need a better way to prove our models are ready for
+
+11
+00:00:48.160 --> 00:00:54.339
+the real world. Okay, let's dive into this. Here is our cognitive roadmap for today. First,
+
+12
+00:00:54.340 --> 00:01:00.860
+the AI evaluation problem. Second, the end-to-end workflow. Third, navigating the evidence dashboard.
+
+13
+00:01:01.480 --> 00:01:06.900
+Fourth, roles, reviews, and release. Fifth, the topper system architecture. And finally,
+
+14
+00:01:07.060 --> 00:01:11.200
+our current status versus what's pending. All right, stop number one on the tour,
+
+15
+00:01:11.520 --> 00:01:15.880
+section one, the AI evaluation problem, moving beyond a single score.
+
+16
+00:01:16.620 --> 00:01:20.940
+Before we get into the software mechanics, we really need to set up our foundational vocabulary.
+
+17
+00:01:21.499 --> 00:01:23.240
+The baseline is our existing model.
+
+18
+00:01:23.659 --> 00:01:25.939
+The candidate is the proposed replacement we're testing.
+
+19
+00:01:26.539 --> 00:01:29.219
+A benchmark is a collection of cases used to evaluate them.
+
+20
+00:01:29.219 --> 00:01:35.219
+Now, a single case contains the input, an expected reference, the model outputs, and specific tags.
+
+21
+00:01:35.659 --> 00:01:41.539
+And finally, a slice is just a tagged subset of those cases, like filtering specifically for safety or health.
+
+22
+00:01:41.880 --> 00:01:46.799
+This helps us inspect specific behaviors that a giant overall score might just gloss right over.
+
+23
+00:01:47.439 --> 00:01:49.859
+This really brings us to Topper's central philosophy.
+
+24
+00:01:49.860 --> 00:01:54.760
+evidence before recommendation you must have granular evidence to back up a
+
+25
+00:01:54.760 --> 00:02:08.529
+release decision the end workflow using an illustrative example so how does this actually play out chronologically to make this concrete let imagine a document summarization example and remember this is purely an illustrative workflow
+
+26
+00:02:08.529 --> 00:02:13.809
+not a measured result step one we import our benchmark which validates text data sets and
+
+27
+00:02:13.809 --> 00:02:19.409
+preserves exact versions and checksums step two we register our baseline and candidate models
+
+28
+00:02:19.409 --> 00:02:24.529
+locking in their immutable checkpoint revisions step three we create an experiment select our
+
+29
+00:02:24.529 --> 00:02:29.649
+our metrics and define the release requirements. And step four, we freeze and run the evaluation.
+
+30
+00:02:30.349 --> 00:02:35.089
+Freezing the manifest is a huge deal because it preserves the exact inputs, policy, and runtime
+
+31
+00:02:35.089 --> 00:02:40.249
+provenance. Absolutely nothing can be secretly altered later. Walking through the second half,
+
+32
+00:02:40.769 --> 00:02:45.989
+step five has us inspecting measurements across different case slices. Step six is where we freeze
+
+33
+00:02:45.989 --> 00:02:51.849
+a human study, which allows independent reviewers to judge blinded outputs. Step seven involves
+
+34
+00:02:51.849 --> 00:02:56.769
+inspecting release gates, literally making sure missing evidence or safety vetoes actively block
+
+35
+00:02:56.769 --> 00:03:02.369
+a release. Finally, step eight, we publish an immutable evidence snapshot. This report records
+
+36
+00:03:02.369 --> 00:03:07.229
+the exact evaluated inputs and decision evidence. It preserves the whole story, so it doesn't just
+
+37
+00:03:07.229 --> 00:03:12.949
+silently change if someone updates the workspace down the line. Okay, section three, navigating the
+
+38
+00:03:12.949 --> 00:03:17.669
+evidence dashboard. Let's actually step onto the testing floor and see what this looks like in
+
+39
+00:03:17.669 --> 00:03:23.909
+practice. This landing screen brilliantly showcases the premium light editorial presentation style
+
+40
+00:03:23.909 --> 00:03:28.449
+we've gone with. It's really designed to feel like a calm, organized measurement laboratory.
+
+41
+00:03:29.229 --> 00:03:33.149
+You'll notice the scroll-linked user interface chapters and a highly accessible design.
+
+42
+00:03:33.629 --> 00:03:37.849
+For example, it features a reduced motion mode that gracefully falls back to static,
+
+43
+00:03:37.849 --> 00:03:42.569
+readable story chapters, making sure it's fully usable even if animations are completely blocked.
+
+44
+00:03:43.469 --> 00:03:45.549
+Now, when signing in, just a quick heads up,
+
+45
+00:03:45.949 --> 00:03:48.449
+accounts are strictly provisioned through workspace owners,
+
+46
+00:03:48.729 --> 00:03:50.889
+so this isn't a public self-registration tool.
+
+47
+00:03:51.449 --> 00:03:53.709
+Also, you'll see an option to explore a demo.
+
+48
+00:03:54.169 --> 00:03:57.489
+Keep in mind, any visible demo results are purely a synthetic demo.
+
+49
+00:03:57.489 --> 00:03:59.629
+It's just for exploring the mechanics of the software,
+
+50
+00:03:59.929 --> 00:04:11.919
+not looking at real performance evidence Now what really interesting here is the dashboard itself It reads the stored evaluation data perfectly Up top you have KPI tiles showing experiment counts and completed
+
+51
+00:04:11.919 --> 00:04:16.579
+metrics. Below that, linked filters let you narrow down execution and release verdicts.
+
+52
+00:04:16.819 --> 00:04:21.219
+And right in the center, you have the measured comparison chart. This lets you instantly compare
+
+53
+00:04:21.219 --> 00:04:25.899
+baseline and candidate values for specific metrics and slices. It gives you exactly the granular
+
+54
+00:04:25.899 --> 00:04:30.639
+evidence you need right at your fingertips. I really want to drive home a core message with
+
+55
+00:04:30.639 --> 00:04:36.419
+this strategic contrast. An execution status of complete is entirely separate from a release
+
+56
+00:04:36.419 --> 00:04:41.219
+verdict of pass. Look, just because the gears stopped turning and the server didn't catch fire
+
+57
+00:04:41.219 --> 00:04:46.159
+doesn't mean the rocket is safe to launch. The workflow board shows us these distinct states,
+
+58
+00:04:46.299 --> 00:04:52.499
+so we never, ever confuse a finished job with a safe approved model. Let's talk metrics briefly
+
+59
+00:04:52.499 --> 00:04:57.839
+to understand those results. We use blue for corpus level text overlap, rouge for reference
+
+60
+00:04:57.839 --> 00:05:03.259
+overlap summaries, and BERT score for encoder-based text similarity. For image models, we use metrics
+
+61
+00:05:03.259 --> 00:05:08.739
+like FID. Now, it's totally crucial to note that FID is a collection-level metric, not a per-image
+
+62
+00:05:08.739 --> 00:05:13.559
+grade, and it is a lower-is-better metric. Also, remember that these metrics have completely
+
+63
+00:05:13.559 --> 00:05:18.039
+different scales. They are definitely not universal measures of truth or interchangeable with one
+
+64
+00:05:18.039 --> 00:05:24.799
+another. Let's shift focus to section four, roles, reviews, and release, basically keeping human
+
+65
+00:05:24.799 --> 00:05:29.919
+judgment in the loop. We enforce a really strict separation of duties here to keep our decisions
+
+66
+00:05:29.919 --> 00:05:35.299
+defensible. Owners set up the projects, data sets, and policies. Reviewers, on the other hand,
+
+67
+00:05:35.539 --> 00:05:39.879
+perform blinded A-B judgments. That means they don't know which model produced which output.
+
+68
+00:05:40.199 --> 00:05:44.839
+So absolutely no peeking allowed. If there are consequential disagreements, independent
+
+69
+00:05:44.839 --> 00:05:49.879
+adjudication is triggered. Crucially, missing required evidence or a critical safety failure
+
+70
+00:05:49.879 --> 00:05:55.659
+will hard block a release. It can never silently become a pass. Even if there's a narrow permitted
+
+71
+00:05:55.659 --> 00:06:00.199
+quality exception, it strictly requires logging the exact policy reason and the approver.
+
+72
+00:06:00.199 --> 00:06:16.009
+All right section five topper system architecture Let pop the hood and see what powers this evidence pipeline And this brilliantly illustrates our stack We using Next React and TypeScript for the front end which feeds into a fast API and Pydantic backend API
+
+73
+00:06:16.409 --> 00:06:19.769
+That connects to SQL Alchemy and our execution workers for persistence.
+
+74
+00:06:20.309 --> 00:06:22.209
+And finally, routes to private artifact storage.
+
+75
+00:06:22.789 --> 00:06:23.689
+I want to be super clear here.
+
+76
+00:06:23.889 --> 00:06:25.969
+While local SQLite supports our development,
+
+77
+00:06:26.509 --> 00:06:28.729
+PostgreSQL is the documented deployment path.
+
+78
+00:06:28.949 --> 00:06:32.649
+We definitely shouldn't imply that live S3-compatible service integration
+
+79
+00:06:32.649 --> 00:06:36.029
+or target CUDA hardware acceptance is fully completed quite yet.
+
+80
+00:06:36.549 --> 00:06:41.249
+Which brings us to our final stop, section 6, current status versus pending.
+
+81
+00:06:41.469 --> 00:06:43.909
+As of today, October 13th, 2026.
+
+82
+00:06:44.429 --> 00:06:49.689
+I am incredibly proud to report that 45 real Chrome browser assertions
+
+83
+00:06:49.689 --> 00:06:52.969
+have successfully passed in our completed local front-end implementation.
+
+84
+00:06:53.629 --> 00:06:56.269
+This includes layout checks across multiple screen sizes
+
+85
+00:06:56.269 --> 00:06:58.349
+and full keyboard navigation accessibility.
+
+86
+00:06:58.909 --> 00:07:00.709
+The front-end work is finished and verified.
+
+87
+00:07:01.709 --> 00:07:06.489
+Furthermore, exactly four targeted back-end regression tests passed during this front-end work.
+
+88
+00:07:06.909 --> 00:07:09.269
+While this gives us great confidence in the core connections,
+
+89
+00:07:09.729 --> 00:07:12.749
+just keep in mind this isn't the entire back-end suite.
+
+90
+00:07:12.989 --> 00:07:14.789
+It's the targeted checks for the pilot features.
+
+91
+00:07:15.589 --> 00:07:19.409
+This perfectly contrasts where we are versus what is next.
+
+92
+00:07:19.869 --> 00:07:24.329
+We've verified the front-end logic, layouts, keyboard nav, and reduced motion modes locally.
+
+93
+00:07:24.609 --> 00:07:29.029
+But production and scientific acceptance are entirely separate, pending steps.
+
+94
+00:07:29.029 --> 00:07:32.489
+We still need our teams to execute operational and scientific acceptance.
+
+95
+00:07:32.989 --> 00:07:42.669
+That means full HTTPS deployment, Postgres and Redis live service verification, CUDA hardware routing, and sourcing real licensed benchmarks with actual independent human reviewers.
+
+96
+00:07:43.349 --> 00:07:48.109
+So if there is one crucial point you take away from our explainer today, let it be this.
+
+97
+00:07:48.569 --> 00:07:51.149
+Topper preserves the evidence behind a model decision.
+
+98
+00:07:51.849 --> 00:07:56.069
+Just finishing an evaluation is fundamentally different from proving readiness to release.
+
+99
+00:07:56.749 --> 00:07:57.929
+We really have to ask ourselves,
+
+100
+00:07:58.109 --> 00:08:02.349
+if we deploy a new model without this level of rigorous, traceable evidence,
+
+101
+00:08:02.729 --> 00:08:05.049
+are we actually innovating or are we just guessing?
+
+102
+00:08:05.769 --> 00:08:07.649
+The tools to know for sure are right here.
+
+103
+00:08:08.089 --> 00:08:08.749
+Let's get to work, team.

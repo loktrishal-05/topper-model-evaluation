@@ -1,4 +1,5 @@
 import { copy } from './i18n';
+import { translateCurrent } from '@/components/localization';
 
 export class ApiError extends Error {
   constructor(message: string, public status: number) { super(message); }
@@ -16,7 +17,7 @@ export const api = async <T,>(path: string, body?: unknown): Promise<T> => {
     const result = await response.json().catch(() => ({ detail: copy.api.unavailable }));
     const message = typeof result.detail === 'string' ? result.detail : Array.isArray(result.detail) ? result.detail.map((item: { loc?: string[]; msg: string }) => `${item.loc?.slice(1).join('.')}: ${item.msg}`).join('; ') : copy.api.failed;
     if (response.status === 401 && path !== '/auth/login') window.dispatchEvent(new Event('topper:session-expired'));
-    throw new ApiError(message, response.status);
+    throw new ApiError(translateCurrent(message), response.status);
   }
   return response.json();
 };

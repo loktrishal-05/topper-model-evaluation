@@ -10,3 +10,4 @@
 *.tgz binary
 # Keep upstream font license text verbatim.
 public/fonts/*-OFL.txt -whitespace
+public/fonts/licenses/*-OFL.txt -whitespace

@@ -1,3 +1,5 @@
+'use client';
+import { useI18n } from './localization';
 
 import { strings } from '@/lib/ui-strings';
 import { useCallback, useEffect, useState } from 'react';
@@ -17,6 +19,8 @@ type Runtime = {
 };
 
 export const Operations = ({ navigate }: Shared) => {
+  const { strings, copy, t, locale } = useI18n();
+
   const [runtime, setRuntime] = useState<Runtime | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -28,12 +32,12 @@ export const Operations = ({ navigate }: Shared) => {
   }, []);
   useEffect(() => { void load(); }, [load]);
   return <>
-    <PageHead title={strings.s293} description="Check the services behind your evidence and follow work across execution queues." action={<button className="button" disabled={busy} onClick={load}><ArrowClockwise size={18} />{busy ? 'Checking…' : 'Refresh status'}</button>} />
+    <PageHead title={strings.s293} description={t("Check the services behind your evidence and follow work across execution queues.")} action={<button className="button" disabled={busy} onClick={load}><ArrowClockwise size={18} />{busy ? t('Checking…') : t('Refresh status')}</button>} />
     {error && <Notice kind="warning">{error}</Notice>}
-    {!runtime ? !error && <Loading text="Checking runtime dependencies…" /> : <>
-      <div className="panel"><SectionHead title={strings.s294} action={<span className="table-caption">TOPPER {runtime.version}</span>}>{strings.s295}</SectionHead>
+    {!runtime ? !error && <Loading text={t("Checking runtime dependencies…")} /> : <>
+      <div className="panel"><SectionHead title={strings.s294} action={<span className="table-caption">{t("TOPPER")}{runtime.version}</span>}>{strings.s295}</SectionHead>
         <div className="gate-checks">{runtime.dependencies.map(item => <div key={item.name}><div><strong>{item.name}</strong><p>{item.detail}</p></div><Badge value={item.status} /></div>)}</div>
-        <p className="small-note">{strings.s296}{runtime.worker_backend === 'celery' ? strings.s297 : strings.s298} {strings.s299}{runtime.device} {strings.s300}{runtime.cuda_available ? 'available' : 'unavailable'}</p>
+        <p className="small-note">{strings.s296}{runtime.worker_backend === 'celery' ? strings.s297 : strings.s298} {strings.s299}{runtime.device} {strings.s300}{runtime.cuda_available ? t('available') : t('unavailable')}</p>
       </div>
       <div className="panel"><SectionHead title={strings.s301}>{strings.s302}</SectionHead>
         {runtime.jobs.length ? <div className="table-scroll" tabIndex={0} role="region" aria-label={strings.s303}><table><thead><tr><th>{strings.s304}</th><th>{strings.s305}</th><th>{strings.s306}</th><th>{strings.s307}</th><th>{strings.s308}</th></tr></thead><tbody>{runtime.jobs.map(job => <tr key={job.id}>

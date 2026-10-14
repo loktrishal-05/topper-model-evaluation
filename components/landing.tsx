@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useI18n, LanguageSwitcher } from './localization';
 import { strings } from '@/lib/ui-strings';
 
 import { useEffect, useRef, useState } from 'react';
@@ -15,6 +17,8 @@ import { MediaBackdrop } from './media-backdrop';
 const heroClips = ['landing-1', 'landing-2', 'landing-3'] as const;
 
 export function EvidencePreview() {
+  const { strings, copy, t, locale } = useI18n();
+
   const [tab, setTab] = useState(0);
   const c = copy.landing;
   return <div className="evidence-preview">
@@ -29,6 +33,8 @@ export function EvidencePreview() {
 }
 
 export function Landing() {
+  const { strings, copy, t, locale } = useI18n();
+
   const root = useRef<HTMLDivElement>(null);
   const [chapter, setChapter] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -69,10 +75,10 @@ export function Landing() {
     }, root);
     const timer = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => { cancelAnimationFrame(timer); mm.revert(); context.revert(); };
-  }, []);
+  }, [locale]);
   return <div className="landing" ref={root} id="top">
     <a className="skip-link" href="#landing-content">{c.skip}</a>
-    <nav className="landing-nav" aria-label={strings.s291}><Link href="/" aria-label={copy.brand}><Brand /></Link><div className="landing-nav-links"><a href="#how-it-works">{c.nav[0]}</a><a href="#evidence">{c.nav[1]}</a><Link href="/workbench">{c.nav[2]}</Link></div><Link href="/sign-in" className="nav-signin">{c.signIn}<ArrowUpRight size={17} /></Link></nav>
+    <nav className="landing-nav" aria-label={strings.s291}><Link href="/" aria-label={copy.brand}><Brand /></Link><div className="landing-nav-links"><a href="#how-it-works">{c.nav[0]}</a><a href="#evidence">{c.nav[1]}</a><Link href="/guide">{t('Watch the guide')}</Link></div><LanguageSwitcher /><Link href="/sign-in" className="nav-signin">{c.signIn}<ArrowUpRight size={17} /></Link></nav>
     <main id="landing-content" className="landing-main">
       <section className="hero-story" aria-label={c.headline}><div className="hero-sticky"><MediaBackdrop clips={heroClips} active={chapter} priority paused={paused} /><div className="hero-veil" />
         <div className="hero-intro"><h1>{c.headline}</h1><p>{c.lede}</p><div className="hero-actions"><Link className="button primary" href="/workbench">{c.open}<ArrowUpRight size={20} /></Link><a href="#how-it-works" className="hero-secondary">{c.explore}<ArrowDown size={18} /></a></div></div>
@@ -84,6 +90,7 @@ export function Landing() {
       <section className="dashboard-reveal landing-container" id="evidence"><div className="landing-section-heading"><h2>{c.lens}</h2><p>{c.lensBody}</p></div><div className="dashboard-stage"><EvidencePreview /></div></section>
       <section className="landing-flow landing-container" id="how-it-works"><h2>{c.flowTitle}</h2><div className="flow-track"><svg className="flow-line" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M 60 40 C 180 0 240 80 360 40 S 570 0 660 40 S 860 80 940 40" pathLength={1} strokeDasharray="1" /></svg>{c.flow.map((step, i) => <article className="flow-step" key={step.title}><img src={`/brand/${step.icon}.webp`} alt="" width={80} height={80} /><span className="step-index">0{i + 1}</span><h3>{step.title}</h3><p>{step.body}</p></article>)}</div></section>
       <section className="landing-features landing-container"><h2>{c.featureTitle}</h2><div className="feature-layout">{c.features.map((feature, i) => <article key={feature.title} className={`landing-feature feature-${i}`}><div><h3>{feature.title}</h3><p>{feature.body}</p><Link href="/workbench">{c.open}<ArrowUpRight size={20} /></Link></div><img src={`/brand/${feature.icon}.webp`} width={220} height={220} alt="" /></article>)}</div></section>
+      <section className="guide-teaser landing-container"><div><h2>{t('Defensible decisions, step by step.')}</h2><p>{t('Watch the TOPPER guide, then explore the workspace. Use the caption menu to choose your language.')}</p></div><Link className="button" href="/guide"><Play size={20} />{t('Watch the guide')}</Link></section>
       <section className="landing-closing"><MediaBackdrop clips={['landing-3']} controls /><div className="closing-veil" /><div className="landing-container"><h2>{c.closing}</h2><p>{c.closingBody}</p><Link href="/workbench" className="button primary">{c.open}<ArrowUpRight size={20} /></Link><Link href="/sign-up" className="closing-join">{c.join}<ArrowRight size={17} /></Link></div></section>
     </main>
     <footer className="landing-footer landing-container"><Brand /><span>{c.footer}</span><a href="#top">{c.backTop}<ArrowUpRight size={16} /></a></footer>

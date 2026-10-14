@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useI18n } from './localization';
 import { strings } from '@/lib/ui-strings';
 
 import { useEffect, useRef, useState } from 'react';
@@ -8,6 +10,8 @@ import { copy } from '@/lib/i18n';
 export function MediaBackdrop({ clips, active = 0, cycle = false, priority = false, paused = false, controls = false }: {
   clips: readonly string[]; active?: number; cycle?: boolean; priority?: boolean; paused?: boolean; controls?: boolean;
 }) {
+  const { strings, copy, t, locale } = useI18n();
+
   const root = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(active);
   const [reduced, setReduced] = useState(true);

@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useI18n, LanguageSwitcher } from './localization';
 import { strings } from '@/lib/ui-strings';
 
 import { useEffect, useState } from 'react';
@@ -16,6 +18,8 @@ const accessClips = ['signup-1', 'signup-2'] as const;
 const frontendPreview = process.env.NEXT_PUBLIC_FRONTEND_PREVIEW === 'true';
 
 export function Login({ onLogin }: { onLogin: (user: User) => Promise<void> }) {
+  const { strings, copy, t, locale } = useI18n();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [shown, setShown] = useState(false);
@@ -31,7 +35,7 @@ export function Login({ onLogin }: { onLogin: (user: User) => Promise<void> }) {
     try { await onLogin(await api<User>('/auth/login', { email: address, password: secret })); }
     catch (exc) { setError((exc as Error).message); } finally { setBusy(false); }
   };
-  return <main className="auth-page"><MediaBackdrop clips={loginClips} cycle priority controls /><div className="auth-veil" />
+  return <main className="auth-page"><MediaBackdrop clips={loginClips} cycle priority controls /><div className="auth-veil" /><div className="auth-language"><LanguageSwitcher /></div>
     <Link href="/" className="auth-home" aria-label={c.back}><ArrowLeft size={18} /><Brand /></Link>
     <div className="auth-composition"><section className="auth-story"><h1>{c.story}</h1><p>{c.storyBody}</p><img src="/brand/compare.webp" alt="" width={160} height={160} /></section>
       <section className="auth-card" aria-labelledby="auth-title"><h2 id="auth-title">{c.title}</h2><p>{c.body}</p>
@@ -50,6 +54,8 @@ export function Login({ onLogin }: { onLogin: (user: User) => Promise<void> }) {
 }
 
 export function Access() {
+  const { strings, copy, t, locale } = useI18n();
+
   const c = copy.auth;
-  return <main className="auth-page access-page"><MediaBackdrop clips={accessClips} cycle priority controls /><div className="auth-veil" /><Link href="/" className="auth-home" aria-label={c.back}><ArrowLeft size={18} /><Brand /></Link><div className="auth-composition"><section className="auth-story"><h1>{c.accessTitle}</h1><p>{c.accessBody}</p><img src="/brand/projects.webp" alt="" width={160} height={160} /></section><section className="auth-card"><Brand compact /><h2>{c.access}</h2><ol className="access-steps">{c.accessSteps.map(step => <li key={step}><CheckCircle size={21} /><span>{step}</span></li>)}</ol><p className="access-note">{c.provisioned}</p><Link href="/sign-in" className="button primary full">{c.continue}<ArrowUpRight size={19} /></Link></section></div></main>;
+  return <main className="auth-page access-page"><MediaBackdrop clips={accessClips} cycle priority controls /><div className="auth-veil" /><div className="auth-language"><LanguageSwitcher /></div><Link href="/" className="auth-home" aria-label={c.back}><ArrowLeft size={18} /><Brand /></Link><div className="auth-composition"><section className="auth-story"><h1>{c.accessTitle}</h1><p>{c.accessBody}</p><img src="/brand/projects.webp" alt="" width={160} height={160} /></section><section className="auth-card"><Brand compact /><h2>{c.access}</h2><ol className="access-steps">{c.accessSteps.map(step => <li key={step}><CheckCircle size={21} /><span>{step}</span></li>)}</ol><p className="access-note">{c.provisioned}</p><Link href="/sign-in" className="button primary full">{c.continue}<ArrowUpRight size={19} /></Link></section></div></main>;
 }

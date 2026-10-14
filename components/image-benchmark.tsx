@@ -1,3 +1,5 @@
+'use client';
+import { useI18n } from './localization';
 
 import { strings } from '@/lib/ui-strings';
 import { useState } from 'react';
@@ -9,6 +11,8 @@ type Row = { key: number; id: string; input: string; baseline_artifact: string; 
 const blank = (key: number): Row => ({ key, id: `image-${key}`, input: '', baseline_artifact: '', candidate_artifact: '', reference_artifacts: [], tags: '' });
 
 export const ImageBenchmark = ({ artifacts, onSaved }: { artifacts: Artifact[]; onSaved: () => Promise<void> }) => {
+  const { strings, copy, t, locale } = useI18n();
+
   const [rows, setRows] = useState<Row[]>([blank(1), blank(2)]);
   const [name, setName] = useState('');
   const [synthetic, setSynthetic] = useState(false);

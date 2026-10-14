@@ -32,6 +32,7 @@ from backend.artifact_signing import issue as issue_ticket, load_key, verify as 
 from backend.evidence_records import backfill_all, materialized_cases, sync_dataset, sync_generations
 from backend.schema import HEAD, require_current_schema, upgrade_database
 from backend.request_limits import BodyLimitMiddleware
+from backend.assistant import router as assistant_router
 
 DEMO = os.getenv('DEMO_MODE', 'true').lower() == 'true'
 ORIGIN = os.getenv('FRONTEND_ORIGIN', 'http://localhost:3000')
@@ -97,6 +98,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title='TOPPER Evidence API', version='0.3.0', lifespan=lifespan)
+app.include_router(assistant_router)
 app.add_middleware(CORSMiddleware, allow_origins=[ORIGIN], allow_credentials=True, allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
 app.add_middleware(BodyLimitMiddleware)
 

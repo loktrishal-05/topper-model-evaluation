@@ -1,5 +1,7 @@
 'use client';
 
+
+import { useI18n } from './localization';
 import { strings } from '@/lib/ui-strings';
 
 import { useEffect, useRef, useState } from 'react';
@@ -16,6 +18,8 @@ const DistributionChart = dynamic(() => import('./dashboard-charts').then(module
 const ModelChart = dynamic(() => import('./dashboard-charts').then(module => module.ModelChart), { ssr: false, loading: () => <div className="chart-skeleton" aria-busy="true" /> });
 
 function MetricNumber({ value }: { value: number }) {
+  const { strings, copy, t, locale } = useI18n();
+
   const node = useRef<HTMLSpanElement>(null);
   const previous = useRef(0);
   useEffect(() => {
@@ -30,6 +34,8 @@ function MetricNumber({ value }: { value: number }) {
 }
 
 export function Dashboard({ workspace, navigate }: Shared) {
+  const { strings, copy, t, locale } = useI18n();
+
   const [status, setStatus] = useState('all');
   const [verdict, setVerdict] = useState('all');
   const [dataset, setDataset] = useState('all');
@@ -51,7 +57,7 @@ export function Dashboard({ workspace, navigate }: Shared) {
   useEffect(() => { if (!drawer) return; document.getElementById('drawer-close')?.focus(); const handle = (event: KeyboardEvent) => { if (event.key === 'Escape') { setDrawer(''); document.getElementById(`inspect-${drawer}`)?.focus(); } }; window.addEventListener('keydown', handle); return () => window.removeEventListener('keydown', handle); }, [drawer]);
   const reset = () => { setStatus('all'); setVerdict('all'); setDataset('all'); setSlice('all'); };
   return <div className="dashboard-view"><PageHead title={c.title} description={c.body} action={<button className="button primary" onClick={() => navigate('new')}><Plus size={19} />{c.new}</button>} />
-    <div className="dashboard-filterbar"><Funnel size={19} /><label>{c.status}<select value={status} onChange={event => setStatus(event.target.value)}><option value="all">{c.all}</option>{Array.from(new Set(workspace.experiments.map(item => item.status))).map(value => <option key={value}>{value}</option>)}</select></label><label>{c.verdict}<select value={verdict} onChange={event => setVerdict(event.target.value)}><option value="all">{c.all}</option>{Array.from(new Set(workspace.experiments.map(item => item.decision.verdict))).map(value => <option key={value}>{value}</option>)}</select></label><label>{c.dataset}<select value={dataset} onChange={event => setDataset(event.target.value)}><option value="all">{c.all}</option>{workspace.datasets.map(value => <option key={value.id} value={value.id}>{value.name}</option>)}</select></label>{(status !== 'all' || verdict !== 'all' || dataset !== 'all') && <button className="text-button" onClick={reset}>{c.reset}<X size={15} /></button>}</div>
+    <div className="dashboard-filterbar"><Funnel size={19} /><label>{c.status}<select value={status} onChange={event => setStatus(event.target.value)}><option value="all">{c.all}</option>{Array.from(new Set(workspace.experiments.map(item => item.status))).map(value => <option key={value} value={value}>{t(value)}</option>)}</select></label><label>{c.verdict}<select value={verdict} onChange={event => setVerdict(event.target.value)}><option value="all">{c.all}</option>{Array.from(new Set(workspace.experiments.map(item => item.decision.verdict))).map(value => <option key={value} value={value}>{t(value)}</option>)}</select></label><label>{c.dataset}<select value={dataset} onChange={event => setDataset(event.target.value)}><option value="all">{c.all}</option>{workspace.datasets.map(value => <option key={value.id} value={value.id}>{value.name}</option>)}</select></label>{(status !== 'all' || verdict !== 'all' || dataset !== 'all') && <button className="text-button" onClick={reset}>{c.reset}<X size={15} /></button>}</div>
     <div className="dashboard-kpis" aria-live="polite">{[
       { label: c.experiments, value: items.length, icon: 'experiments', note: c.metricNote },
       { label: c.cases, value: items.reduce((sum, item) => sum + item.case_count, 0), icon: 'datasets', note: c.caseNote },
@@ -59,8 +65,8 @@ export function Dashboard({ workspace, navigate }: Shared) {
       { label: c.reports, value: workspace.reports.filter(report => items.some(item => item.id === report.experiment_id)).length, icon: 'reports', note: c.metricNote },
     ].map(item => <section key={item.label} className="dashboard-kpi"><div><span>{item.label}</span><strong className="number-tick"><MetricNumber value={item.value} /></strong><small>{item.note}</small></div><img src={`/brand/${item.icon}.webp`} alt="" width={64} height={64} /></section>)}</div>
     {!workspace.experiments.length ? <Empty title={c.noExperiments} action={<button className="button primary" onClick={() => navigate('datasets')}>{c.import}</button>}>{c.emptyBody}</Empty> : <>
-      <div className="dashboard-charts-grid"><section className="chart-panel"><h2>{c.distribution}</h2><p>{c.distributionBody}</p><DistributionChart data={statusData} onSelect={value => setStatus(value === status ? 'all' : value)} /><div className="chart-filter-chips">{statusData.map(item => <button key={item.name} aria-pressed={status === item.name} onClick={() => setStatus(item.name === status ? 'all' : item.name)}>{item.name}<b>{item.count}</b></button>)}</div></section>
-        <section className="chart-panel verdict-panel"><h2>{c.breakdown}</h2><p>{c.breakdownBody}</p><DistributionChart data={verdictData} onSelect={value => setVerdict(value === verdict ? 'all' : value)} verdict /><div className="chart-filter-chips">{verdictData.map(item => <button key={item.name} aria-pressed={verdict === item.name} onClick={() => setVerdict(item.name === verdict ? 'all' : item.name)}>{item.name}<b>{item.count}</b></button>)}</div></section></div>
+      <div className="dashboard-charts-grid"><section className="chart-panel"><h2>{c.distribution}</h2><p>{c.distributionBody}</p><DistributionChart data={statusData} onSelect={value => setStatus(value === status ? 'all' : value)} /><div className="chart-filter-chips">{statusData.map(item => <button key={item.name} aria-pressed={status === item.name} onClick={() => setStatus(item.name === status ? 'all' : item.name)}>{t(item.name)}<b>{item.count}</b></button>)}</div></section>
+        <section className="chart-panel verdict-panel"><h2>{c.breakdown}</h2><p>{c.breakdownBody}</p><DistributionChart data={verdictData} onSelect={value => setVerdict(value === verdict ? 'all' : value)} verdict /><div className="chart-filter-chips">{verdictData.map(item => <button key={item.name} aria-pressed={verdict === item.name} onClick={() => setVerdict(item.name === verdict ? 'all' : item.name)}>{t(item.name)}<b>{item.count}</b></button>)}</div></section></div>
       <section className="chart-panel quality-panel"><div className="quality-heading"><div><h2>{c.quality}</h2><p>{c.qualityBody}</p></div><label>{c.experiments}<select value={experiment?.id || ''} onChange={event => { setSelected(event.target.value); setSlice('all'); }}>{items.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label></div>
         <div className="quality-controls"><label>{c.metric}<select value={metricKey} onChange={event => setMetric(event.target.value)} disabled={!metrics.length}>{!metrics.length && <option>{c.unsupported}</option>}{metrics.map(([key, value]) => <option key={key} value={key}>{value.name}{value.scale ? ` (${value.scale})` : ''}</option>)}</select></label><label>{c.slice}<select value={actualSlice} onChange={event => setSlice(event.target.value)}><option value="all">{c.all}</option>{experiment?.results.slices?.map(value => <option key={value.name}>{value.name}</option>)}</select></label>{experiment && <button className="text-button" onClick={() => navigate('comparison', experiment.id)}>{c.inspect}<ArrowUpRight size={16} /></button>}</div>
         {comparisons.length ? <ModelChart data={comparisons} /> : <div className="chart-empty">{c.unavailable}</div>}

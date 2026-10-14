@@ -1,9 +1,13 @@
+'use client';
+import { useI18n } from './localization';
 
 import { strings } from '@/lib/ui-strings';
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 
 export const ArtifactImage = ({ id, label }: { id?: string | null; label: string }) => {
+  const { strings, copy, t, locale } = useI18n();
+
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
   useEffect(() => {

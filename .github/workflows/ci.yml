@@ -21,6 +21,7 @@ jobs:
       - run: npm run build
       - run: npm run typecheck
       - run: npm run test:frontend
+      - run: npm run test:i18n
       - run: npm run build:preview
 
   backend:

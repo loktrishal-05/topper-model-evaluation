@@ -1,0 +1,266 @@
+{
+  "url": "http://localhost:3012",
+  "checks": [
+    {
+      "name": "en: landing headline translated",
+      "passed": true
+    },
+    {
+      "name": "en: landing fits 360",
+      "passed": true
+    },
+    {
+      "name": "en: landing fits 768",
+      "passed": true
+    },
+    {
+      "name": "en: landing fits 1280",
+      "passed": true
+    },
+    {
+      "name": "en: landing fits 1920",
+      "passed": true
+    },
+    {
+      "name": "en: preference survives navigation",
+      "passed": true
+    },
+    {
+      "name": "en: auth fits mobile",
+      "passed": true
+    },
+    {
+      "name": "en: guide caption default",
+      "passed": true
+    },
+    {
+      "name": "en: guide is not autoplayed",
+      "passed": true
+    },
+    {
+      "name": "en: guide fits mobile",
+      "passed": true
+    },
+    {
+      "name": "ta: landing headline translated",
+      "passed": true
+    },
+    {
+      "name": "ta: landing fits 360",
+      "passed": true
+    },
+    {
+      "name": "ta: landing fits 768",
+      "passed": true
+    },
+    {
+      "name": "ta: landing fits 1280",
+      "passed": true
+    },
+    {
+      "name": "ta: landing fits 1920",
+      "passed": true
+    },
+    {
+      "name": "ta: preference survives navigation",
+      "passed": true
+    },
+    {
+      "name": "ta: auth fits mobile",
+      "passed": true
+    },
+    {
+      "name": "ta: guide caption default",
+      "passed": true
+    },
+    {
+      "name": "ta: guide is not autoplayed",
+      "passed": true
+    },
+    {
+      "name": "ta: guide fits mobile",
+      "passed": true
+    },
+    {
+      "name": "hi: landing headline translated",
+      "passed": true
+    },
+    {
+      "name": "hi: landing fits 360",
+      "passed": true
+    },
+    {
+      "name": "hi: landing fits 768",
+      "passed": true
+    },
+    {
+      "name": "hi: landing fits 1280",
+      "passed": true
+    },
+    {
+      "name": "hi: landing fits 1920",
+      "passed": true
+    },
+    {
+      "name": "hi: preference survives navigation",
+      "passed": true
+    },
+    {
+      "name": "hi: auth fits mobile",
+      "passed": true
+    },
+    {
+      "name": "hi: guide caption default",
+      "passed": true
+    },
+    {
+      "name": "hi: guide is not autoplayed",
+      "passed": true
+    },
+    {
+      "name": "hi: guide fits mobile",
+      "passed": true
+    },
+    {
+      "name": "te: landing headline translated",
+      "passed": true
+    },
+    {
+      "name": "te: landing fits 360",
+      "passed": true
+    },
+    {
+      "name": "te: landing fits 768",
+      "passed": true
+    },
+    {
+      "name": "te: landing fits 1280",
+      "passed": true
+    },
+    {
+      "name": "te: landing fits 1920",
+      "passed": true
+    },
+    {
+      "name": "te: preference survives navigation",
+      "passed": true
+    },
+    {
+      "name": "te: auth fits mobile",
+      "passed": true
+    },
+    {
+      "name": "te: guide caption default",
+      "passed": true
+    },
+    {
+      "name": "te: guide is not autoplayed",
+      "passed": true
+    },
+    {
+      "name": "te: guide fits mobile",
+      "passed": true
+    },
+    {
+      "name": "en: dashboard heading translated",
+      "passed": true
+    },
+    {
+      "name": "en: dashboard fits mobile",
+      "passed": true
+    },
+    {
+      "name": "ta: dashboard heading translated",
+      "passed": true
+    },
+    {
+      "name": "ta: dashboard fits mobile",
+      "passed": true
+    },
+    {
+      "name": "hi: dashboard heading translated",
+      "passed": true
+    },
+    {
+      "name": "hi: dashboard fits mobile",
+      "passed": true
+    },
+    {
+      "name": "te: dashboard heading translated",
+      "passed": true
+    },
+    {
+      "name": "te: dashboard fits mobile",
+      "passed": true
+    },
+    {
+      "name": "Tamil workspace view: Datasets",
+      "passed": true
+    },
+    {
+      "name": "Tamil workspace view: Model registry",
+      "passed": true
+    },
+    {
+      "name": "Tamil workspace view: Artifact vault",
+      "passed": true
+    },
+    {
+      "name": "Tamil workspace view: Human review",
+      "passed": true
+    },
+    {
+      "name": "Tamil workspace view: Release reports",
+      "passed": true
+    },
+    {
+      "name": "Tamil workspace view: Activity",
+      "passed": true
+    },
+    {
+      "name": "Tamil workspace view: Workspace settings",
+      "passed": true
+    },
+    {
+      "name": "Tamil workspace view: Projects & account",
+      "passed": true
+    },
+    {
+      "name": "Tamil workspace view: Runtime & jobs",
+      "passed": true
+    },
+    {
+      "name": "Tamil workspace view: Compare models",
+      "passed": true
+    },
+    {
+      "name": "Tamil workspace view: Experiments",
+      "passed": true
+    },
+    {
+      "name": "Assistant is localized",
+      "passed": true
+    },
+    {
+      "name": "Assistant discloses Groq data use",
+      "passed": true
+    },
+    {
+      "name": "Escape closes assistant and restores focus",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser errors",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "voiceLanguages": [
+    "en-US",
+    "en-IN",
+    "en-IN",
+    "en-US",
+    "en-US",
+    "ta-IN"
+  ]
+}
