@@ -21,6 +21,8 @@ const base = process.env.TOPPER_BASE_URL || 'http://localhost:3012';
    check(language+': button fills the demo email',await page.locator('#email').inputValue()===settings.demo_credentials.email);
    check(language+': button fills the demo password',await page.locator('#password').inputValue()===settings.demo_credentials.password);
    check(language+': filling credentials leaves sign-in under visitor control',new URL(page.url()).pathname==='/sign-in');
+   await page.evaluate(()=>document.fonts.ready);
+   check(language+': demo sign-in fits mobile',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
   await page.getByTestId('language-selector').first().selectOption('en');
   await page.locator('button[type=submit]').click();
@@ -33,6 +35,10 @@ const base = process.env.TOPPER_BASE_URL || 'http://localhost:3012';
   await page.locator('.sidebar .nav-item').filter({hasText:'Projects & account'}).first().click();
   check('Shared-account password controls are hidden',await page.locator('input[name=current_password]').count()===0);
   check('Shared-workspace notice is visible',(await page.locator('#main').innerText()).includes('shared with all visitors'));
+  await page.setViewportSize({width:1280,height:900});
+  await page.locator('.sidebar .nav-item').filter({hasText:'Workspace settings'}).first().click();
+  check('Demo member-management controls are hidden',await page.getByRole('button',{name:'Add member',exact:true}).count()===0);
+  await page.setViewportSize({width:360,height:900});
   await page.screenshot({path:'.cache/hosted/public-demo-mobile.png',fullPage:true});
  } finally {
   fs.writeFileSync('.cache/hosted/public-demo-results.json',JSON.stringify({url:base,checks},null,2));

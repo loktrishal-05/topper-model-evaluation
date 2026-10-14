@@ -1,0 +1,97 @@
+{
+  "url": "https://topper-model-evaluation.netlify.app",
+  "checks": [
+    {
+      "name": "Public demo is enabled without enabling development demo mode",
+      "passed": true
+    },
+    {
+      "name": "en: button fills the demo email",
+      "passed": true
+    },
+    {
+      "name": "en: button fills the demo password",
+      "passed": true
+    },
+    {
+      "name": "en: filling credentials leaves sign-in under visitor control",
+      "passed": true
+    },
+    {
+      "name": "en: demo sign-in fits mobile",
+      "passed": true
+    },
+    {
+      "name": "ta: button fills the demo email",
+      "passed": true
+    },
+    {
+      "name": "ta: button fills the demo password",
+      "passed": true
+    },
+    {
+      "name": "ta: filling credentials leaves sign-in under visitor control",
+      "passed": true
+    },
+    {
+      "name": "ta: demo sign-in fits mobile",
+      "passed": true
+    },
+    {
+      "name": "hi: button fills the demo email",
+      "passed": true
+    },
+    {
+      "name": "hi: button fills the demo password",
+      "passed": true
+    },
+    {
+      "name": "hi: filling credentials leaves sign-in under visitor control",
+      "passed": true
+    },
+    {
+      "name": "hi: demo sign-in fits mobile",
+      "passed": true
+    },
+    {
+      "name": "te: button fills the demo email",
+      "passed": true
+    },
+    {
+      "name": "te: button fills the demo password",
+      "passed": true
+    },
+    {
+      "name": "te: filling credentials leaves sign-in under visitor control",
+      "passed": true
+    },
+    {
+      "name": "te: demo sign-in fits mobile",
+      "passed": true
+    },
+    {
+      "name": "Visitor can sign in and open the workbench",
+      "passed": true
+    },
+    {
+      "name": "Visitor sees seeded synthetic demo data",
+      "passed": true
+    },
+    {
+      "name": "Visitor has access only to the public demo project",
+      "passed": true
+    },
+    {
+      "name": "Shared-account password controls are hidden",
+      "passed": true
+    },
+    {
+      "name": "Shared-workspace notice is visible",
+      "passed": true
+    },
+    {
+      "name": "Demo member-management controls are hidden",
+      "passed": true
+    }
+  ]
+}
