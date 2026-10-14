@@ -5,9 +5,11 @@
 [![Application checks](https://github.com/loktrishal-05/topper-model-evaluation/actions/workflows/ci.yml/badge.svg)](https://github.com/loktrishal-05/topper-model-evaluation/actions/workflows/ci.yml)
 ![Frontend](https://img.shields.io/badge/Next.js-15-183337?logo=nextdotjs)
 ![API](https://img.shields.io/badge/FastAPI-Python%203.11-126B62?logo=fastapi&logoColor=white)
-![Status](https://img.shields.io/badge/status-local%20pilot-815417)
+![Status](https://img.shields.io/badge/status-hosted%20pilot-126B62)
 
 TOPPER is a model-evaluation workbench for comparing baseline and candidate models, collecting independent human judgments, and preserving the evidence behind release decisions. It brings versioned benchmarks, measured comparisons, blinded review, policy gates and immutable reports into one workspace.
+
+**Live application:** [topper-model-evaluation.netlify.app](https://topper-model-evaluation.netlify.app) · **API readiness:** [topper-api.onrender.com/api/ready](https://topper-api.onrender.com/api/ready). Sign in with a privately provisioned workspace account; public demo credentials are disabled.
 
 **A completed evaluation is not a release approval.** Execution status, measured quality, evidence sufficiency and release verdicts remain separately inspectable.
 
@@ -224,22 +226,22 @@ Use a new database when leaving demo mode. Migrate before non-demo startup. Chec
 
 ## Deployment
 
-### Free Netlify frontend preview
+### Hosted application
 
-**Live frontend preview:** [topper-model-evaluation.netlify.app](https://topper-model-evaluation.netlify.app).
+The application runs on Netlify's Next.js runtime, a Render Free Python service and a dedicated Netlify PostgreSQL database. Same-origin `/api` requests are proxied to FastAPI. HTTPS session cookies, exact-origin write protection and project permissions remain enabled.
 
-`netlify.toml` builds the static frontend preview: cinematic landing and auth/access pages. Its sign-in form explains that the backend is not connected and is disabled. It does not expose local credentials or substitute fabricated dashboard results.
+`netlify.toml` selects the normal Next.js build and explicitly enables `@netlify/plugin-nextjs`. Set `API_URL=https://topper-api.onrender.com` in Netlify's builds/functions environment. Database credentials and initial owner credentials belong only to the backend configuration, never the frontend build.
 
 ```powershell
-npm.cmd run build:preview
-netlify.cmd deploy --no-build --dir out --prod
+netlify.cmd deploy --context production
+# Verify the draft before promoting it to production.
 ```
 
-This exports to `out/`. Run `npm run build` again before starting the normal backend-connected production server after a preview build. The free account quota must cover deployment/traffic; this configuration requires no paid upgrade.
+`netlify.preview.toml` preserves the static preview configuration as a fallback. `npm run build:preview` exports to `out/`; rebuild normally before returning to the backend-connected runtime. No paid plan or automatic credit top-up was enabled.
 
 ### Backend-connected deployment
 
-The checked free-service blueprint (`render.yaml`), production launcher and alternate Netlify configuration are prepared. Render is authenticated and a dedicated Netlify PostgreSQL database is provisioned. The free profile persists private artifacts in that database with the existing 8 MB upload limit. See [backend deployment instructions](docs/BACKEND_DEPLOYMENT.md); the preview stays online until the full backend passes live checks.
+The checked free-service blueprint (`render.yaml`) starts `python -m backend.deploy`. PostgreSQL persists accounts, jobs, reports and checksum-protected private artifacts with the existing 8 MB upload limit. Schema `0007_artifact_objects` and the real hosted evaluation/review/export workflow passed. See [deployment evidence and operations](docs/BACKEND_DEPLOYMENT.md).
 
 The complete app needs a Python service, durable database, private artifacts and evaluation workers. A Netlify frontend alone cannot supply them. Build normally with an HTTPS `API_URL` and use the Netlify Next.js adapter, or run the supplied Compose stack behind an HTTPS reverse proxy.
 
@@ -249,7 +251,7 @@ Compose binds the web service to loopback, performs migrations before startup, a
 docker compose up --build
 ```
 
-Configure `.env` using [operations](docs/OPERATIONS.md) first. Do not publish the local demo database. Free Python hosting may sleep and use ephemeral storage; durable evidence needs external persistent storage. The frontend preview does not claim a working public Python backend.
+Configure `.env` using [operations](docs/OPERATIONS.md) first. Do not publish the local demo database. The free Python service sleeps after inactivity, so the first API request can time out while it wakes; retry after startup. Netlify hosting/database use a shared capped free credit budget. The hosted profile disables GPU inference and optional heavyweight ML metrics; unavailable evidence cannot pass release gates.
 
 ## Verification
 
@@ -267,6 +269,8 @@ npm.cmd run build
 | Full backend suite | Backend-deployment preparation: 44 passed, 2 service-dependent skips; one third-party deprecation warning |
 | Existing CPU/service evidence | Recorded in pilot acceptance; not new production certification |
 | GitHub CI | Linux dependency install, frontend checks/builds and backend tests on pushes/PRs |
+| Hosted workflow | Authentication, corpus evaluation, blinded immutable synthetic review, reviewer restrictions, private artifact download and verified JSON/HTML/PDF reports passed |
+| Production Chrome | 18 assertions passed: sign-in, secure HTTP-only cookie, session reload, landing/dashboard at 360/768/1280/1920 px, and successful-flow console/runtime checks; [results](docs/design-review/final/hosted-app-results.json) |
 
 [Frontend verification](docs/FRONTEND_VERIFICATION.md) distinguishes executed checks from suggested manual checks. Browser scripts use an optional external Playwright installation and `TOPPER_BASE_URL`; Playwright is not a production dependency. Live PostgreSQL/S3 tests skip when service configuration is absent.
 
@@ -288,7 +292,8 @@ vendor/                  Reproducible frontend tarballs and provenance
 docs/                    Design, operations, verification and team sources
 .github/workflows/       Continuous integration
 compose*.yaml            PostgreSQL/Redis/worker deployment
-netlify.toml             Frontend-preview hosting configuration
+netlify.toml             Backend-connected Next.js hosting configuration
+netlify.preview.toml     Static-preview fallback configuration
 .env.example             Safe configuration template
 ```
 

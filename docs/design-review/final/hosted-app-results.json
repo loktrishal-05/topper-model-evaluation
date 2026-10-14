@@ -1,0 +1,89 @@
+{
+  "url": "https://topper-model-evaluation.netlify.app",
+  "checks": [
+    {
+      "name": "Hosted landing returns 200",
+      "passed": true
+    },
+    {
+      "name": "Landing has no console errors",
+      "passed": true
+    },
+    {
+      "name": "Landing fits 360px",
+      "passed": true
+    },
+    {
+      "name": "Landing fits 768px",
+      "passed": true
+    },
+    {
+      "name": "Landing fits 1280px",
+      "passed": true
+    },
+    {
+      "name": "Landing fits 1920px",
+      "passed": true
+    },
+    {
+      "name": "Logged-out session probe has no unexpected errors",
+      "passed": true
+    },
+    {
+      "name": "Sign-in is enabled",
+      "passed": true
+    },
+    {
+      "name": "Local demo credentials are unavailable",
+      "passed": true
+    },
+    {
+      "name": "Owner authentication opens dashboard",
+      "passed": true
+    },
+    {
+      "name": "Secure HTTP-only session cookie is set",
+      "passed": true
+    },
+    {
+      "name": "Session survives reload",
+      "passed": true
+    },
+    {
+      "name": "Dashboard fits 360px",
+      "passed": true
+    },
+    {
+      "name": "Dashboard fits 768px",
+      "passed": true
+    },
+    {
+      "name": "Dashboard fits 1280px",
+      "passed": true
+    },
+    {
+      "name": "Dashboard fits 1920px",
+      "passed": true
+    },
+    {
+      "name": "Successful authentication and dashboard have no console errors",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser errors",
+      "passed": true
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "loggedOutSessionProbeMessages": [
+    "Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "loggedOutSessionProbeResponses": [
+    {
+      "path": "/api/auth/me",
+      "status": 401
+    }
+  ]
+}

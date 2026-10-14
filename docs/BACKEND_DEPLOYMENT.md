@@ -1,6 +1,6 @@
 # Backend-connected deployment
 
-Render CLI authorization succeeded. The free Python-service blueprint passed Render semantic validation. A dedicated TOPPER PostgreSQL database was provisioned through the existing Netlify Free account and a real TLS connection was verified. The account has a hard credit limit with auto top-up disabled; no paid plan was enabled.
+The hosted application is live at https://topper-model-evaluation.netlify.app with FastAPI at https://topper-api.onrender.com. Render's free Python blueprint passed semantic validation. Dedicated Netlify PostgreSQL has verified TLS/write access and schema `0007_artifact_objects`. The account has a hard credit limit with auto top-up disabled; no paid plan was enabled.
 
 ## Hosting layout
 
@@ -28,11 +28,34 @@ The declarative `render.yaml` prompts for the database URL and owner email and g
 4. Test a draft: owner sign-in/cookies, workspace, an explicitly labeled synthetic verification benchmark, evaluation, artifact upload/download and report export.
 5. Promote only the verified backend-connected build. Keep the current static preview online until then.
 
-No online-completion claim is made until the actual hosted workflow passes. No existing local database, private artifacts or demo accounts are uploaded.
+The hosted workflow and production browser acceptance passed on 14 October 2026. No existing local database, private artifact collection or demo accounts were uploaded. Verification created an explicitly named synthetic project and reviewer fixture; its scores test infrastructure only and do not establish model quality.
+
+The first draft lacked the Next.js runtime and returned 404. Explicit adapter installation/configuration fixed this. The corrected draft's landing, auth pages, readiness, authenticated API proxy and project listing passed before production promotion. A write carrying the untrusted draft Origin returned 403; the configured production Origin remained required. Production Chrome then verified real same-origin sign-in, secure HTTP-only cookies, authenticated reload and dashboard rendering.
+
+The supported Netlify `getSiteDatabase` role parameter supplied `netlifydb_owner` through the authenticated CLI. The initial provision response had supplied only a read-only connection. A temporary-table transaction verified write permission before updating Render's `DATABASE_URL` and retrying migrations. No access-control checks were bypassed.
 
 ## Checks
 
-The initial deployment guards passed 16 tests. The added database artifact checks verify persistence across reconnects, content validation, overwrite/path rejection, cleanup, signed downloads and reviewer restrictions. Migration and targeted storage/deployment tests passed. The complete backend suite and real hosted acceptance are reported after each subsequent run; these local assertions alone do not certify deployment.
+| Tests actually run | Result / evidence |
+|---|---|
+| Full backend suite | 44 passed, 2 service-dependent skips; one existing AnyIO deprecation warning |
+| Frontend checks | TypeScript and dashboard logic passed; normal Next.js and explicit Netlify runtime builds succeeded |
+| PostgreSQL write/readiness | Temporary-table write probe passed; hosted readiness HTTP 200, migration head `0007_artifact_objects` |
+| Hosted HTTP workflow | Authentication, project isolation, registered fixtures, corpus evaluation, immutable blinded synthetic review, reviewer restrictions, private artifact checksum download, report integrity, HTML/PDF/JSON export passed |
+| Draft routing and security | Landing/sign-in/API readiness HTTP 200, proxy authentication/project listing passed, untrusted-origin write HTTP 403 |
+| Production browser | 18 assertions passed at 360/768/1280/1920 px; enabled owner sign-in, secure HTTP-only session, reload, zero successful-flow console errors and no uncaught exceptions; [results](design-review/final/hosted-app-results.json), [dashboard screenshot](design-review/final/hosted-dashboard-1280.png) |
+| Logged-out probe | `/api/auth/me` deliberately returns 401 without a session; recorded separately from successful-flow console checks |
+| Earlier motion/fault/network QA | Local Chrome reduced motion, missing videos, keyboard interactions and throttled network results are in [frontend verification](FRONTEND_VERIFICATION.md); these were not all repeated remotely |
+
+| Suggested manual checks | Scope not claimed complete |
+|---|---|
+| Physical devices and assistive technology | Safari/Firefox, physical phones, screen readers and every role/form |
+| Field performance and reliability | Cold starts, geographic latency, sustained concurrency and free credit usage over time |
+| Independent scientific acceptance | Licensed real benchmarks, target hardware and independent human evidence |
+
+Synthetic report evidence remains in ignored `data/verification/hosted-render-20261014/`; private initial owner login remains in ignored `.cache/hosted/owner-login.txt`. Neither is bundled into public team-video sources. The hosted browser script loads credentials privately and captures the authenticated dashboard only.
+
+The package audit currently reports Next.js's bundled PostCSS advisories (one moderate, one high). No major framework upgrade was forced during publication. This application does not accept user CSS for build processing; a compatible patched dependency upgrade remains maintenance work.
 
 ## Free-plan limits
 

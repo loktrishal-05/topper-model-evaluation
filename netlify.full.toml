@@ -9,6 +9,9 @@
   NEXT_PUBLIC_FRONTEND_PREVIEW = "false"
   NETLIFY_NEXT_PLUGIN_SKIP = "false"
 
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
 [[headers]]
   for = "/*"
   [headers.values]
